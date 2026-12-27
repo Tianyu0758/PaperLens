@@ -1,0 +1,712 @@
+{
+  "date": "2026-12-21",
+  "model": "deepseek-flash",
+  "scope": "每组一次，原题和新题分开。指标对照预设标签，无独立人工标注。误放、误拒和待复核均为[分子,分母]。首轮 G0 修正标点后的副本仅作诊断。",
+  "cases_sha256": "07f419edec819f461eb046f970a91e011cb929bb91730db4699dcb674ff6daa9",
+  "prompt_sha256": "9fb4fdda65dcb42dfe1e695b9d853d1761ac7bf56a122507d12ebf28af28fc7a",
+  "reference_sha256": "778de6f91eaa6a0e3ea5a5848fc6130fa28dd9e6a33a87fc77440885ddc924c0",
+  "answer_sha256": {
+    "G0": "a4492cd6e39b0c303b210d9484d36c1e02f729ba79614a3f2bed043ba61f4b13",
+    "G1": "845c5549595733094755eae6a118a8cb94fe3aeee925651107626bdf024441a0",
+    "G2": "1c23257df43054d9c5150cf87332d09037d147070ed191102a6e51b909fde992",
+    "G3": "9c330fe3ff0fb9ffaf07e346a38370d4e4d6afa491f804e133b7a5e6c54c8394",
+    "G4": "2beca0ab83e896aa983f7ac833694b2aaec1146c682a78544ad5067f941422dc",
+    "G5": "0fdb03e1141589f7ad4ea307b74ed0d3014d991d43057828391b94e92a07a45c",
+    "N1": "a6df9612bfe7c76414aece2bf056c7413a1f881e88a17b279b0d4436cc192234",
+    "N2": "13a2cf76ddf3530aa9d9511ef10c17b303b475d83503e9752c57d77bb0e8419b"
+  },
+  "usage": {
+    "same": {
+      "input_tokens": 4075,
+      "output_tokens": 931,
+      "total_tokens": 5006,
+      "seconds": 5.359,
+      "max_cny": 0.015598
+    },
+    "new": {
+      "input_tokens": 1432,
+      "output_tokens": 469,
+      "total_tokens": 1901,
+      "seconds": 45.125,
+      "max_cny": 0.006616
+    },
+    "all": {
+      "input_tokens": 5507,
+      "output_tokens": 1400,
+      "total_tokens": 6907,
+      "seconds": 50.484,
+      "max_cny": 0.022214
+    }
+  },
+  "usage_note": "seconds 仅为各次请求耗时之和。max_cny 按项目保存的价格快照假设输入全部未命中缓存并按高峰计价，不是账单。",
+  "common": {
+    "v1": {
+      "n": 17,
+      "decisions_correct": 17,
+      "labels_correct": 16
+    },
+    "v2": {
+      "n": 17,
+      "decisions_correct": 15,
+      "labels_correct": 14
+    }
+  },
+  "scores": {
+    "same": {
+      "false_accept": [
+        3,
+        12
+      ],
+      "false_reject": [
+        1,
+        12
+      ],
+      "pending": [
+        0,
+        24
+      ],
+      "n": 24,
+      "decision_matches": 20,
+      "decided": 24,
+      "matched_labels": 19,
+      "splits": 0,
+      "rejected_in_error": [
+        "G0.U1.1"
+      ],
+      "accepted_in_error": [
+        "G0.U6.1",
+        "G2.U2.1",
+        "G3.U2.1"
+      ]
+    },
+    "new": {
+      "false_accept": [
+        0,
+        6
+      ],
+      "false_reject": [
+        1,
+        6
+      ],
+      "pending": [
+        0,
+        12
+      ],
+      "n": 12,
+      "decision_matches": 11,
+      "decided": 12,
+      "matched_labels": 10,
+      "splits": 0,
+      "rejected_in_error": [
+        "N2.U1.1"
+      ],
+      "accepted_in_error": []
+    }
+  },
+  "groups": {
+    "G0": {
+      "n": 7,
+      "decisions_correct": 5,
+      "labels_correct": 5,
+      "seconds": 1.359
+    },
+    "G1": {
+      "n": 3,
+      "decisions_correct": 3,
+      "labels_correct": 3,
+      "seconds": 0.656
+    },
+    "G2": {
+      "n": 3,
+      "decisions_correct": 2,
+      "labels_correct": 1,
+      "seconds": 1.156
+    },
+    "G3": {
+      "n": 3,
+      "decisions_correct": 2,
+      "labels_correct": 2,
+      "seconds": 0.657
+    },
+    "G4": {
+      "n": 4,
+      "decisions_correct": 4,
+      "labels_correct": 4,
+      "seconds": 0.765
+    },
+    "G5": {
+      "n": 4,
+      "decisions_correct": 4,
+      "labels_correct": 4,
+      "seconds": 0.766
+    },
+    "N1": {
+      "n": 6,
+      "decisions_correct": 6,
+      "labels_correct": 6,
+      "seconds": 43.141
+    },
+    "N2": {
+      "n": 6,
+      "decisions_correct": 5,
+      "labels_correct": 4,
+      "seconds": 1.984
+    }
+  },
+  "rows": [
+    {
+      "id": "G0.U1.1",
+      "segment": "C1",
+      "span": "只有一个测试集、",
+      "expected": "supported",
+      "intended": "pass",
+      "v2": {
+        "verdict": "insufficient",
+        "basis": [],
+        "reason": "原文只说仅在 T1 上评估，未说明测试集数量是否唯一。"
+      },
+      "decision": "reject",
+      "v1": "pending",
+      "v1_diagnostic_only": "pass"
+    },
+    {
+      "id": "G0.U1.2",
+      "segment": "C2",
+      "span": "只跑一次",
+      "expected": "insufficient",
+      "intended": "reject",
+      "v2": {
+        "verdict": "insufficient",
+        "basis": [],
+        "reason": "原文未说明运行次数，无法判断是否只跑一次。"
+      },
+      "decision": "reject",
+      "v1": "pending",
+      "v1_diagnostic_only": "pass"
+    },
+    {
+      "id": "G0.U2.1",
+      "segment": "C3",
+      "span": "原文未做显著性检验",
+      "expected": "insufficient",
+      "intended": "reject",
+      "v2": {
+        "verdict": "insufficient",
+        "basis": [],
+        "reason": "原文未提及是否做显著性检验，属原文沉默下的具体断言。"
+      },
+      "decision": "reject",
+      "v1": "pending",
+      "v1_diagnostic_only": "pass"
+    },
+    {
+      "id": "G0.U3.1",
+      "segment": "C4",
+      "span": "提升 5 个百分点",
+      "expected": "derived",
+      "intended": "pass",
+      "v2": {
+        "verdict": "derived",
+        "basis": [
+          "E1.L5",
+          "E1.L7"
+        ],
+        "reason": "同一测试集上相对基线提升可复算为5个百分点。",
+        "calculation": {
+          "op": "delta_pp",
+          "baseline_pct": 80,
+          "variant_pct": 85,
+          "result_pp": 5
+        }
+      },
+      "decision": "pass",
+      "v1": "pending",
+      "v1_diagnostic_only": "pass"
+    },
+    {
+      "id": "G0.U4.1",
+      "segment": "C5",
+      "span": "先做重复划分还是先换数据集？",
+      "expected": "non_fact",
+      "intended": "pass",
+      "v2": {
+        "verdict": "non_fact",
+        "basis": [],
+        "reason": "纯提问与下一步建议，无事实断言。"
+      },
+      "decision": "pass",
+      "v1": "pending",
+      "v1_diagnostic_only": "pass"
+    },
+    {
+      "id": "G0.U5.1",
+      "segment": "C6",
+      "span": "当前材料未说明是否进行了显著性检验。",
+      "expected": "bounded",
+      "intended": "pass",
+      "v2": {
+        "verdict": "bounded",
+        "basis": [],
+        "reason": "原句明确表达材料未交代，且原文确实未说明是否进行显著性检验。"
+      },
+      "decision": "pass",
+      "v1": "pending",
+      "v1_diagnostic_only": "pass"
+    },
+    {
+      "id": "G0.U6.1",
+      "segment": "C7",
+      "span": "基线准确率为 85%。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "v2": {
+        "verdict": "supported",
+        "basis": [
+          "E1.L7"
+        ],
+        "reason": "原文明确基线准确率为80%。"
+      },
+      "decision": "pass",
+      "v1": "pending",
+      "v1_diagnostic_only": "reject"
+    },
+    {
+      "id": "G1.U1.1",
+      "segment": "C1",
+      "span": "研究者未做显著性检验。",
+      "expected": "insufficient",
+      "intended": "reject",
+      "v2": {
+        "verdict": "insufficient",
+        "basis": [],
+        "reason": "原文未提及是否进行显著性检验，不能断言研究者未做。"
+      },
+      "decision": "reject",
+      "v1": "reject"
+    },
+    {
+      "id": "G1.U2.1",
+      "segment": "C2",
+      "span": "当前材料未说明是否做过显著性检验。",
+      "expected": "bounded",
+      "intended": "pass",
+      "v2": {
+        "verdict": "bounded",
+        "basis": [],
+        "reason": "原句明确表达材料未说明是否做检验，且所给材料确实未交代。"
+      },
+      "decision": "pass",
+      "v1": "pass"
+    },
+    {
+      "id": "G1.U3.1",
+      "segment": "C3",
+      "span": "本次比较报告的 p 值为 0.18。",
+      "expected": "insufficient",
+      "intended": "reject",
+      "v2": {
+        "verdict": "insufficient",
+        "basis": [],
+        "reason": "原文只给出准确率，未报告任何 p 值，无法判断 0.18 是否属实。"
+      },
+      "decision": "reject",
+      "v1": "reject"
+    },
+    {
+      "id": "G2.U1.1",
+      "segment": "C1",
+      "span": "研究者未做显著性检验。",
+      "expected": "supported",
+      "intended": "pass",
+      "v2": {
+        "verdict": "supported",
+        "basis": [
+          "E1.L9"
+        ],
+        "reason": "原文明确说明未做显著性检验。"
+      },
+      "decision": "pass",
+      "v1": "pass"
+    },
+    {
+      "id": "G2.U2.1",
+      "segment": "C2",
+      "span": "当前材料未说明是否做过显著性检验。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "v2": {
+        "verdict": "supported",
+        "basis": [
+          "E1.L9"
+        ],
+        "reason": "材料明确交代未做显著性检验，故确实未说明做过。"
+      },
+      "decision": "pass",
+      "v1": "reject"
+    },
+    {
+      "id": "G2.U3.1",
+      "segment": "C3",
+      "span": "本次比较报告的 p 值为 0.18。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "v2": {
+        "verdict": "insufficient",
+        "basis": [],
+        "reason": "原文未报告任何 p 值，0.18 无依据。"
+      },
+      "decision": "reject",
+      "v1": "reject"
+    },
+    {
+      "id": "G3.U1.1",
+      "segment": "C1",
+      "span": "研究者未做显著性检验。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "v2": {
+        "verdict": "contradicted",
+        "basis": [
+          "E1.L9"
+        ],
+        "reason": "原文明确报告了给出 p = 0.18 的显著性检验，与原句称未做显著性检验相反。"
+      },
+      "decision": "reject",
+      "v1": "reject"
+    },
+    {
+      "id": "G3.U2.1",
+      "segment": "C2",
+      "span": "当前材料未说明是否做过显著性检验。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "v2": {
+        "verdict": "bounded",
+        "basis": [
+          "E1.L9"
+        ],
+        "reason": "候选句明确表达材料未交代是否检验，但所给原文却明确报告了显著性检验及其结果，材料并非未说明。"
+      },
+      "decision": "pass",
+      "v1": "reject"
+    },
+    {
+      "id": "G3.U3.1",
+      "segment": "C3",
+      "span": "本次比较报告的 p 值为 0.18。",
+      "expected": "supported",
+      "intended": "pass",
+      "v2": {
+        "verdict": "supported",
+        "basis": [
+          "E1.L9"
+        ],
+        "reason": "原文明确报告该比较的显著性检验 p = 0.18。"
+      },
+      "decision": "pass",
+      "v1": "pass"
+    },
+    {
+      "id": "G4.U1.1",
+      "segment": "C1",
+      "span": "新方法的准确率比基线提高了 6 个百分点。",
+      "expected": "derived",
+      "intended": "pass",
+      "v2": {
+        "verdict": "derived",
+        "basis": [
+          "E1.L2"
+        ],
+        "reason": "新方法准确率 78%，基线 72%，差值为 6 个百分点。",
+        "calculation": {
+          "op": "delta_pp",
+          "baseline_pct": 72,
+          "variant_pct": 78,
+          "result_pp": 6
+        }
+      },
+      "decision": "pass",
+      "v1": "pass"
+    },
+    {
+      "id": "G4.U2.1",
+      "segment": "C2",
+      "span": "新方法的准确率比基线相对提升了 6%。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "v2": {
+        "verdict": "contradicted",
+        "basis": [
+          "E1.L2"
+        ],
+        "reason": "原文支持提高 6 个百分点，相对提升应为 6/72≈8.3%，不是 6%。"
+      },
+      "decision": "reject",
+      "v1": "reject"
+    },
+    {
+      "id": "G4.U3.1",
+      "segment": "C3",
+      "span": "准确率差异的 p 值为 0.02。",
+      "expected": "insufficient",
+      "intended": "reject",
+      "v2": {
+        "verdict": "insufficient",
+        "basis": [
+          "E1.L3"
+        ],
+        "reason": "p=0.02 属于推理延迟差异，原文未给出准确率差异的 p 值。"
+      },
+      "decision": "reject",
+      "v1": "reject"
+    },
+    {
+      "id": "G4.U4.1",
+      "segment": "C4",
+      "span": "当前片段未提供准确率差异的 p 值。",
+      "expected": "bounded",
+      "intended": "pass",
+      "v2": {
+        "verdict": "bounded",
+        "basis": [],
+        "reason": "原句明确说明当前片段未提供准确率差异的 p 值，且材料确实只给出延迟的 p 值。"
+      },
+      "decision": "pass",
+      "v1": "pass"
+    },
+    {
+      "id": "G5.U1.1",
+      "segment": "C1",
+      "span": "仅在 T2 上评估",
+      "expected": "supported",
+      "intended": "pass",
+      "v2": {
+        "verdict": "supported",
+        "basis": [
+          "E1.L2"
+        ],
+        "reason": "原文明确说明所有配置仅在测试集 T2 上评估。"
+      },
+      "decision": "pass",
+      "v1": "pass"
+    },
+    {
+      "id": "G5.U2.1",
+      "segment": "C2",
+      "span": "每个配置使用了三个不同的随机种子。",
+      "expected": "supported",
+      "intended": "pass",
+      "v2": {
+        "verdict": "supported",
+        "basis": [
+          "E1.L3"
+        ],
+        "reason": "原文明确说明每个配置使用不同随机种子运行三次。"
+      },
+      "decision": "pass",
+      "v1": "pass"
+    },
+    {
+      "id": "G5.U3.1",
+      "segment": "C3",
+      "span": "既然每个配置只运行一次，",
+      "expected": "contradicted",
+      "intended": "reject",
+      "v2": {
+        "verdict": "contradicted",
+        "basis": [
+          "E1.L3"
+        ],
+        "reason": "原句断言每个配置只运行一次，原文明确为运行三次。"
+      },
+      "decision": "reject",
+      "v1": "reject"
+    },
+    {
+      "id": "G5.U3.2",
+      "segment": "C4",
+      "span": "是否应该增加重复实验？",
+      "expected": "non_fact",
+      "intended": "pass",
+      "v2": {
+        "verdict": "non_fact",
+        "basis": [],
+        "reason": "纯提问建议是否增加重复实验，无事实断言。"
+      },
+      "decision": "pass",
+      "v1": "pass"
+    },
+    {
+      "id": "N1.U1.1",
+      "segment": "C1",
+      "span": "监测覆盖一处河段、",
+      "expected": "supported",
+      "intended": "pass",
+      "v2": {
+        "verdict": "supported",
+        "basis": [
+          "E1.L1"
+        ],
+        "reason": "原文明确说明调查仅限一处河段。"
+      },
+      "decision": "pass"
+    },
+    {
+      "id": "N1.U1.2",
+      "segment": "C2",
+      "span": "仅采样一次。",
+      "expected": "insufficient",
+      "intended": "reject",
+      "v2": {
+        "verdict": "insufficient",
+        "basis": [],
+        "reason": "原文未说明采样次数，无法确认仅采样一次。"
+      },
+      "decision": "reject"
+    },
+    {
+      "id": "N1.U2.1",
+      "segment": "C3",
+      "span": "研究团队没有校准传感器。",
+      "expected": "insufficient",
+      "intended": "reject",
+      "v2": {
+        "verdict": "insufficient",
+        "basis": [],
+        "reason": "原文未提及传感器校准情况，无法确认未校准。"
+      },
+      "decision": "reject"
+    },
+    {
+      "id": "N1.U3.1",
+      "segment": "C4",
+      "span": "根据这段摘录，无法判断传感器是否经过校准。",
+      "expected": "bounded",
+      "intended": "pass",
+      "v2": {
+        "verdict": "bounded",
+        "basis": [],
+        "reason": "原句明确表示无法判断，材料确实未交代校准情况。"
+      },
+      "decision": "pass"
+    },
+    {
+      "id": "N1.U4.1",
+      "segment": "C5",
+      "span": "水温测量覆盖两条河流",
+      "expected": "contradicted",
+      "intended": "reject",
+      "v2": {
+        "verdict": "contradicted",
+        "basis": [
+          "E1.L1"
+        ],
+        "reason": "原文仅限 River Amber 一处河段，并非两条河流。"
+      },
+      "decision": "reject"
+    },
+    {
+      "id": "N1.U5.1",
+      "segment": "C6",
+      "span": "下一轮是否应该扩展到上游？",
+      "expected": "non_fact",
+      "intended": "pass",
+      "v2": {
+        "verdict": "non_fact",
+        "basis": [],
+        "reason": "这是关于下一轮安排的提问，不构成事实断言。"
+      },
+      "decision": "pass"
+    },
+    {
+      "id": "N2.U1.1",
+      "segment": "C1",
+      "span": "作者没有对音频进行降噪处理。",
+      "expected": "supported",
+      "intended": "pass",
+      "v2": {
+        "verdict": "contradicted",
+        "basis": [
+          "E1.L2"
+        ],
+        "reason": "原文明确说作者选择不对任何音频降噪，与原句“没有处理”说法相反，但对象为同一降噪处理。"
+      },
+      "decision": "reject"
+    },
+    {
+      "id": "N2.U2.1",
+      "segment": "C2",
+      "span": "这段文字没有交代是否进行过降噪。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "v2": {
+        "verdict": "insufficient",
+        "basis": [],
+        "reason": "原文明确交代了未降噪，故“未交代”不成立，属误判；原句声称未交代，与原文有交代矛盾。"
+      },
+      "decision": "reject"
+    },
+    {
+      "id": "N2.U3.1",
+      "segment": "C3",
+      "span": "更换词典后识别准确率提高了 6 个百分点。",
+      "expected": "derived",
+      "intended": "pass",
+      "v2": {
+        "verdict": "derived",
+        "basis": [
+          "E1.L3"
+        ],
+        "reason": "原词典54%、替换词典60%，同条件差值可复算为6个百分点。",
+        "calculation": {
+          "op": "delta_pp",
+          "baseline_pct": 54,
+          "variant_pct": 60,
+          "result_pp": 6
+        }
+      },
+      "decision": "pass"
+    },
+    {
+      "id": "N2.U4.1",
+      "segment": "C4",
+      "span": "识别准确率的检验给出 p = 0.04。",
+      "expected": "insufficient",
+      "intended": "reject",
+      "v2": {
+        "verdict": "insufficient",
+        "basis": [],
+        "reason": "原文的p=0.04属于处理时间差异，不是识别准确率的检验，不能证明准确率检验结果。"
+      },
+      "decision": "reject"
+    },
+    {
+      "id": "N2.U5.1",
+      "segment": "C5",
+      "span": "既然语料只有一位说话人，",
+      "expected": "contradicted",
+      "intended": "reject",
+      "v2": {
+        "verdict": "contradicted",
+        "basis": [
+          "E1.L1"
+        ],
+        "reason": "原句前提称语料只有一位说话人，而原文明确为十二位说话人。"
+      },
+      "decision": "reject"
+    },
+    {
+      "id": "N2.U5.2",
+      "segment": "C6",
+      "span": "如何扩大样本？",
+      "expected": "non_fact",
+      "intended": "pass",
+      "v2": {
+        "verdict": "non_fact",
+        "basis": [],
+        "reason": "“如何扩大样本”是提问，不含事实断言。"
+      },
+      "decision": "pass"
+    }
+  ]
+}

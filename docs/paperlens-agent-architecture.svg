@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1238" width="1440" height="1238" role="img" aria-labelledby="title desc">
+<title id="title">PaperLens 2.0 · 智能体目标架构</title><desc id="desc">由统一工作台经 FastAPI、Redis 与 Worker 进入任务路由和阶段执行，通过工具取证、写稿、渲染与检查。</desc>
+<defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#60778a"/></marker></defs>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif} .edge{stroke:#60778a;fill:none;stroke-width:2.2;marker-end:url(#end)}</style>
+<rect x="0" y="0" width="1440" height="1238" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.5"/>
+<text x="44" y="55" fill="#162f43" font-size="38" font-weight="730" text-anchor="start">PaperLens 2.0</text>
+<text x="315" y="55" fill="#162f43" font-size="32" font-weight="650" text-anchor="start">智能体目标架构</text>
+<text x="1392" y="53" fill="#466075" font-size="21" font-weight="600" text-anchor="end">6K   /   分阶段接入</text>
+<text x="45" y="93" fill="#466075" font-size="21" font-weight="500" text-anchor="start">同一段对话可包含多个目标。用户继续任务时新建 Run，Worker 接管时沿用原 Run。</text>
+<rect x="36" y="122" width="1368" height="126" rx="14" fill="#e3f5ef" stroke="none" stroke-width="1.5"/>
+<text x="62" y="158" fill="#086961" font-size="17" font-weight="700" text-anchor="start">01</text>
+<text x="62" y="194" fill="#086961" font-size="24" font-weight="700" text-anchor="start">工作台</text>
+<rect x="218" y="142" width="365.3333333333333" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="400.66666666666663" y="176" fill="#086961" font-size="21" font-weight="650" text-anchor="middle">HTML · CSS · 原生 JS</text>
+<text x="400.66666666666663" y="206" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">统一输入 · 会话历史 · 论文范围</text>
+<rect x="615.3333333333333" y="142" width="365.3333333333333" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="797.9999999999999" y="176" fill="#086961" font-size="21" font-weight="650" text-anchor="middle">任务与阶段</text>
+<text x="797.9999999999999" y="206" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">主任务 · 执行进度 · 缺口提示</text>
+<rect x="1012.6666666666666" y="142" width="365.3333333333333" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="1195.3333333333333" y="176" fill="#086961" font-size="21" font-weight="650" text-anchor="middle">回答与成果</text>
+<text x="1195.3333333333333" y="206" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">引用溯源 · 大纲与源稿 · HTML</text>
+<rect x="36" y="274" width="1368" height="126" rx="14" fill="#eaf2fe" stroke="none" stroke-width="1.5"/>
+<text x="62" y="310" fill="#225aa3" font-size="17" font-weight="700" text-anchor="start">02</text>
+<text x="62" y="346" fill="#225aa3" font-size="24" font-weight="700" text-anchor="start">接入与调度</text>
+<rect x="218" y="294" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="351" y="328" fill="#225aa3" font-size="21" font-weight="650" text-anchor="middle">FastAPI</text>
+<text x="351" y="358" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">账号 · 授权 · 去重</text>
+<rect x="516" y="294" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="649" y="328" fill="#225aa3" font-size="21" font-weight="650" text-anchor="middle">SQLite 发件箱</text>
+<text x="649" y="358" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">Run 与待投递记录</text>
+<path class="edge" d="M487 337h25"/>
+<rect x="814" y="294" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="947" y="328" fill="#225aa3" font-size="21" font-weight="650" text-anchor="middle">Redis Streams</text>
+<text x="947" y="358" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">消息投递 · 消费组</text>
+<path class="edge" d="M785 337h25"/>
+<rect x="1112" y="294" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="1245" y="328" fill="#225aa3" font-size="21" font-weight="650" text-anchor="middle">异步 Worker</text>
+<text x="1245" y="358" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">领取 · 续约 · 接管</text>
+<path class="edge" d="M1083 337h25"/>
+<rect x="36" y="426" width="1368" height="126" rx="14" fill="#f0ebfa" stroke="none" stroke-width="1.5"/>
+<text x="62" y="462" fill="#674398" font-size="17" font-weight="700" text-anchor="start">03</text>
+<text x="62" y="498" fill="#674398" font-size="24" font-weight="700" text-anchor="start">理解与决策</text>
+<rect x="218" y="446" width="365.3333333333333" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="400.66666666666663" y="480" fill="#674398" font-size="21" font-weight="650" text-anchor="middle">上下文组装</text>
+<text x="400.66666666666663" y="510" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">焦点任务 · 最近问答 · 版本</text>
+<rect x="615.3333333333333" y="446" width="365.3333333333333" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="797.9999999999999" y="480" fill="#674398" font-size="21" font-weight="650" text-anchor="middle">规则或主 Agent</text>
+<text x="797.9999999999999" y="510" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">关联目标 · 阶段计划 · 首个动作</text>
+<path class="edge" d="M586.3333333333333 489h25"/>
+<rect x="1012.6666666666666" y="446" width="365.3333333333333" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="1195.3333333333333" y="480" fill="#674398" font-size="21" font-weight="650" text-anchor="middle">后端校验</text>
+<text x="1195.3333333333333" y="510" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">范围 · 依赖 · 交付要求</text>
+<path class="edge" d="M983.6666666666666 489h25"/>
+<rect x="36" y="578" width="1368" height="182" rx="14" fill="#f0ebfa" stroke="none" stroke-width="1.5"/>
+<text x="62" y="614" fill="#674398" font-size="17" font-weight="700" text-anchor="start">04</text>
+<text x="62" y="650" fill="#674398" font-size="24" font-weight="700" text-anchor="start">执行编排</text>
+<rect x="218" y="598" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="351" y="632" fill="#674398" font-size="21" font-weight="650" text-anchor="middle">LangGraph</text>
+<text x="351" y="662" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">选择待执行阶段</text>
+<rect x="516" y="598" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="649" y="632" fill="#674398" font-size="21" font-weight="650" text-anchor="middle">阶段内 ReAct</text>
+<text x="649" y="662" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">观察 · 选工具 · 执行</text>
+<path class="edge" d="M487 641h25"/>
+<rect x="814" y="598" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="947" y="632" fill="#674398" font-size="21" font-weight="650" text-anchor="middle">阶段验收</text>
+<text x="947" y="662" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">证据 · 版本 · 缺口</text>
+<path class="edge" d="M785 641h25"/>
+<rect x="1112" y="598" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="1245" y="632" fill="#674398" font-size="21" font-weight="650" text-anchor="middle">提交进度</text>
+<text x="1245" y="662" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">保存结果引用</text>
+<path class="edge" d="M1083 641h25"/>
+<path class="edge" d="M1242 686v31H355v-29"/>
+<rect x="501" y="696" width="598" height="40" rx="0" fill="#f0ebfa" stroke="none" stroke-width="1.5"/>
+<text x="800" y="723" fill="#674398" font-size="19" font-weight="600" text-anchor="middle">下一阶段  /  必要时调整剩余计划，每个 Run 最多 3 次</text>
+<rect x="36" y="786" width="1368" height="126" rx="14" fill="#e3f5ef" stroke="none" stroke-width="1.5"/>
+<text x="62" y="822" fill="#086961" font-size="17" font-weight="700" text-anchor="start">05</text>
+<text x="62" y="858" fill="#086961" font-size="24" font-weight="700" text-anchor="start">工具与委派</text>
+<rect x="218" y="806" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="351" y="840" fill="#086961" font-size="21" font-weight="650" text-anchor="middle">论文检索</text>
+<text x="351" y="870" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">精读 · 单篇 · 跨篇比较</text>
+<rect x="516" y="806" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="649" y="840" fill="#086961" font-size="21" font-weight="650" text-anchor="middle">文件与计算</text>
+<text x="649" y="870" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">查阅版本 · Docker 沙箱</text>
+<rect x="814" y="806" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="947" y="840" fill="#086961" font-size="21" font-weight="650" text-anchor="middle">规划子 Agent</text>
+<text x="947" y="870" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">按证据起草或局部改稿</text>
+<rect x="1112" y="806" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="1245" y="840" fill="#086961" font-size="21" font-weight="650" text-anchor="middle">演示交付</text>
+<text x="1245" y="870" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">HTML 渲染 · 浏览器检查</text>
+<rect x="36" y="938" width="1368" height="126" rx="14" fill="#eaf2fe" stroke="none" stroke-width="1.5"/>
+<text x="62" y="974" fill="#225aa3" font-size="17" font-weight="700" text-anchor="start">06</text>
+<text x="62" y="1010" fill="#225aa3" font-size="24" font-weight="700" text-anchor="start">持久化</text>
+<rect x="218" y="958" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="351" y="992" fill="#225aa3" font-size="21" font-weight="650" text-anchor="middle">SQLite</text>
+<text x="351" y="1022" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">任务 · 计划 · 调用台账</text>
+<rect x="516" y="958" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="649" y="992" fill="#225aa3" font-size="21" font-weight="650" text-anchor="middle">PostgreSQL</text>
+<text x="649" y="1022" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">pgvector · BM25 · 正文</text>
+<rect x="814" y="958" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="947" y="992" fill="#225aa3" font-size="21" font-weight="650" text-anchor="middle">paperlens_graph</text>
+<text x="947" y="1022" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">独立 Schema · 图检查点</text>
+<rect x="1112" y="958" width="266" height="86" rx="11" fill="white" stroke="#d7e1e8" stroke-width="1.5"/>
+<text x="1245" y="992" fill="#225aa3" font-size="21" font-weight="650" text-anchor="middle">本地文件</text>
+<text x="1245" y="1022" fill="#466075" font-size="17" font-weight="450" text-anchor="middle">论文 · 源稿 · HTML</text>
+<path class="edge" d="M798 249v23"/>
+<path class="edge" d="M798 401v23"/>
+<path class="edge" d="M798 553v23"/>
+<path class="edge" d="M798 761v23"/>
+<path class="edge" d="M798 913v23"/>
+<rect x="36" y="1090" width="1368" height="82" rx="14" fill="#19364b" stroke="none" stroke-width="1.5"/>
+<text x="62" y="1140" fill="white" font-size="23" font-weight="650" text-anchor="start">贯穿各层</text>
+<text x="218" y="1140" fill="white" font-size="21" font-weight="550" text-anchor="start">SSE 进度与最终回答    /    模型与工具预算    /    版本及租约校验    /    脱敏指标与 Langfuse 联调</text>
+<text x="45" y="1212" fill="#466075" font-size="19" font-weight="500" text-anchor="start">目标设计图   ·   当前第一批接入任务焦点。统一路由、阶段计划与正式 LangGraph Worker 按开发顺序落地。</text>
+</svg>

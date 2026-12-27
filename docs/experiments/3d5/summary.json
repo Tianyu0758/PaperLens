@@ -1,0 +1,450 @@
+{
+  "off": {
+    "seconds": 20.581,
+    "peak": {
+      "chat": 3,
+      "research": 2,
+      "user_chat": 2,
+      "user_research": 1,
+      "ingest": 0,
+      "embed": 0
+    },
+    "kinds": {
+      "agent": {
+        "completed": 16,
+        "per_sec": 0.777,
+        "wait_median": 1847.71,
+        "wait_p95": 3630.278,
+        "wait_max": 3630.278,
+        "total_median": 3413.08,
+        "total_p95": 4924.155,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 76,
+        "prompt": 544260,
+        "output": 11260,
+        "requests": 48,
+        "backend": 48,
+        "alerts": 4
+      },
+      "qa": {
+        "completed": 32,
+        "per_sec": 1.555,
+        "wait_median": 656.2,
+        "wait_p95": 2293.755,
+        "wait_max": 3068.529,
+        "total_median": 1104.84,
+        "total_p95": 2586.236,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 32,
+        "prompt": 12352,
+        "output": 960,
+        "requests": 0,
+        "backend": 32,
+        "alerts": 0
+      },
+      "switch_summary": {
+        "completed": 4,
+        "per_sec": 0.194,
+        "wait_median": 446.89,
+        "wait_p95": 535.714,
+        "wait_max": 535.714,
+        "total_median": 632.13,
+        "total_p95": 729.503,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 4,
+        "prompt": 1372,
+        "output": 120,
+        "requests": 0,
+        "backend": 0,
+        "alerts": 0
+      }
+    },
+    "vectors": {
+      "queries": 68,
+      "reusable": 16,
+      "overlapping": 0
+    },
+    "waves": [
+      {
+        "cycle": 0,
+        "seconds": 5.382,
+        "qa_wait_p95": 1286.577,
+        "agent_total_median": 3496.96
+      },
+      {
+        "cycle": 1,
+        "seconds": 6.096,
+        "qa_wait_p95": 1894.102,
+        "agent_total_median": 3748.06
+      },
+      {
+        "cycle": 2,
+        "seconds": 5.08,
+        "qa_wait_p95": 1611.331,
+        "agent_total_median": 3813.49
+      },
+      {
+        "cycle": 3,
+        "seconds": 4.024,
+        "qa_wait_p95": 3068.529,
+        "agent_total_median": 2324.06
+      }
+    ]
+  },
+  "on": {
+    "seconds": 19.847,
+    "peak": {
+      "chat": 3,
+      "research": 2,
+      "user_chat": 2,
+      "user_research": 1,
+      "ingest": 0,
+      "embed": 0
+    },
+    "kinds": {
+      "agent": {
+        "completed": 16,
+        "per_sec": 0.806,
+        "wait_median": 1925.33,
+        "wait_p95": 4489.646,
+        "wait_max": 4489.646,
+        "total_median": 3084.35,
+        "total_p95": 5260.471,
+        "hit_p95": 110.772,
+        "hits": 12,
+        "calls": 76,
+        "prompt": 544260,
+        "output": 11260,
+        "requests": 48,
+        "backend": 36,
+        "alerts": 4
+      },
+      "qa": {
+        "completed": 32,
+        "per_sec": 1.612,
+        "wait_median": 1041.77,
+        "wait_p95": 2947.508,
+        "wait_max": 3196.233,
+        "total_median": 1390.77,
+        "total_p95": 3237.302,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 32,
+        "prompt": 12352,
+        "output": 960,
+        "requests": 0,
+        "backend": 32,
+        "alerts": 0
+      },
+      "switch_summary": {
+        "completed": 4,
+        "per_sec": 0.202,
+        "wait_median": 262.2,
+        "wait_p95": 327.867,
+        "wait_max": 327.867,
+        "total_median": 405.81,
+        "total_p95": 486.623,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 4,
+        "prompt": 1372,
+        "output": 120,
+        "requests": 0,
+        "backend": 0,
+        "alerts": 0
+      }
+    },
+    "vectors": {
+      "queries": 56,
+      "reusable": 16,
+      "overlapping": 0
+    },
+    "waves": [
+      {
+        "cycle": 0,
+        "seconds": 5.778,
+        "qa_wait_p95": 1315.479,
+        "agent_total_median": 4388.84
+      },
+      {
+        "cycle": 1,
+        "seconds": 5.059,
+        "qa_wait_p95": 2692.369,
+        "agent_total_median": 3358.65
+      },
+      {
+        "cycle": 2,
+        "seconds": 3.886,
+        "qa_wait_p95": 3196.233,
+        "agent_total_median": 2218.89
+      },
+      {
+        "cycle": 3,
+        "seconds": 5.124,
+        "qa_wait_p95": 1766.847,
+        "agent_total_median": 3072.7
+      }
+    ]
+  },
+  "upload-on": {
+    "seconds": 20.705,
+    "peak": {
+      "chat": 3,
+      "research": 2,
+      "user_chat": 2,
+      "user_research": 1,
+      "ingest": 2,
+      "embed": 1
+    },
+    "kinds": {
+      "agent": {
+        "completed": 16,
+        "per_sec": 0.773,
+        "wait_median": 1793.08,
+        "wait_p95": 3486.123,
+        "wait_max": 3486.123,
+        "total_median": 3295.18,
+        "total_p95": 4587.775,
+        "hit_p95": 66.794,
+        "hits": 12,
+        "calls": 76,
+        "prompt": 544260,
+        "output": 11260,
+        "requests": 48,
+        "backend": 36,
+        "alerts": 4
+      },
+      "embed": {
+        "completed": 24,
+        "per_sec": 1.159,
+        "wait_median": 768.14,
+        "wait_p95": 1569.882,
+        "wait_max": 1889.307,
+        "total_median": 911.62,
+        "total_p95": 1698.896,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 0,
+        "prompt": 0,
+        "output": 0,
+        "requests": 0,
+        "backend": 0,
+        "alerts": 0
+      },
+      "ingest": {
+        "completed": 24,
+        "per_sec": 1.159,
+        "wait_median": 85.76,
+        "wait_p95": 967.795,
+        "wait_max": 1456.094,
+        "total_median": 1208.11,
+        "total_p95": 2026.594,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 0,
+        "prompt": 0,
+        "output": 0,
+        "requests": 0,
+        "backend": 0,
+        "alerts": 0
+      },
+      "qa": {
+        "completed": 32,
+        "per_sec": 1.546,
+        "wait_median": 953.73,
+        "wait_p95": 2207.224,
+        "wait_max": 2703.607,
+        "total_median": 1413.94,
+        "total_p95": 2615.359,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 32,
+        "prompt": 12352,
+        "output": 960,
+        "requests": 0,
+        "backend": 32,
+        "alerts": 0
+      },
+      "switch_summary": {
+        "completed": 4,
+        "per_sec": 0.193,
+        "wait_median": 352.41,
+        "wait_p95": 474.966,
+        "wait_max": 474.966,
+        "total_median": 506.28,
+        "total_p95": 621.425,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 4,
+        "prompt": 1372,
+        "output": 120,
+        "requests": 0,
+        "backend": 0,
+        "alerts": 0
+      }
+    },
+    "vectors": {
+      "queries": 56,
+      "reusable": 16,
+      "overlapping": 0
+    },
+    "waves": [
+      {
+        "cycle": 0,
+        "seconds": 5.364,
+        "qa_wait_p95": 2207.224,
+        "agent_total_median": 3941.97
+      },
+      {
+        "cycle": 1,
+        "seconds": 6.003,
+        "qa_wait_p95": 1087.901,
+        "agent_total_median": 3746.95
+      },
+      {
+        "cycle": 2,
+        "seconds": 4.687,
+        "qa_wait_p95": 2703.607,
+        "agent_total_median": 1788.57
+      },
+      {
+        "cycle": 3,
+        "seconds": 4.651,
+        "qa_wait_p95": 2097.26,
+        "agent_total_median": 3194.17
+      }
+    ]
+  },
+  "upload-off": {
+    "seconds": 23.714,
+    "peak": {
+      "chat": 3,
+      "research": 2,
+      "user_chat": 2,
+      "user_research": 1,
+      "ingest": 2,
+      "embed": 1
+    },
+    "kinds": {
+      "agent": {
+        "completed": 16,
+        "per_sec": 0.675,
+        "wait_median": 1927.4,
+        "wait_p95": 4043.44,
+        "wait_max": 4043.44,
+        "total_median": 3672.36,
+        "total_p95": 5454.347,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 76,
+        "prompt": 544260,
+        "output": 11260,
+        "requests": 48,
+        "backend": 48,
+        "alerts": 4
+      },
+      "embed": {
+        "completed": 24,
+        "per_sec": 1.012,
+        "wait_median": 534.12,
+        "wait_p95": 1541.383,
+        "wait_max": 1568.444,
+        "total_median": 697.81,
+        "total_p95": 1645.149,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 0,
+        "prompt": 0,
+        "output": 0,
+        "requests": 0,
+        "backend": 0,
+        "alerts": 0
+      },
+      "ingest": {
+        "completed": 24,
+        "per_sec": 1.012,
+        "wait_median": 104.16,
+        "wait_p95": 1329.571,
+        "wait_max": 1334.036,
+        "total_median": 1598.15,
+        "total_p95": 2820.304,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 0,
+        "prompt": 0,
+        "output": 0,
+        "requests": 0,
+        "backend": 0,
+        "alerts": 0
+      },
+      "qa": {
+        "completed": 32,
+        "per_sec": 1.349,
+        "wait_median": 965.6,
+        "wait_p95": 3585.502,
+        "wait_max": 4020.768,
+        "total_median": 1446.27,
+        "total_p95": 4068.686,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 32,
+        "prompt": 12352,
+        "output": 960,
+        "requests": 0,
+        "backend": 32,
+        "alerts": 0
+      },
+      "switch_summary": {
+        "completed": 4,
+        "per_sec": 0.169,
+        "wait_median": 334.32,
+        "wait_p95": 457.063,
+        "wait_max": 457.063,
+        "total_median": 498.38,
+        "total_p95": 1261.707,
+        "hit_p95": null,
+        "hits": 0,
+        "calls": 4,
+        "prompt": 1372,
+        "output": 120,
+        "requests": 0,
+        "backend": 0,
+        "alerts": 0
+      }
+    },
+    "vectors": {
+      "queries": 68,
+      "reusable": 16,
+      "overlapping": 0
+    },
+    "waves": [
+      {
+        "cycle": 0,
+        "seconds": 5.876,
+        "qa_wait_p95": 4020.768,
+        "agent_total_median": 3272.2
+      },
+      {
+        "cycle": 1,
+        "seconds": 6.515,
+        "qa_wait_p95": 1312.73,
+        "agent_total_median": 4469.38
+      },
+      {
+        "cycle": 2,
+        "seconds": 5.272,
+        "qa_wait_p95": 1483.533,
+        "agent_total_median": 3643.48
+      },
+      {
+        "cycle": 3,
+        "seconds": 6.05,
+        "qa_wait_p95": 3280.891,
+        "agent_total_median": 3033.19
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+# 可选的本地 CPU 向量与重排服务，使用独立 Python 环境。
+torch==2.6.0
+transformers==4.51.3
+fastapi==0.141.1
+uvicorn==0.53.0

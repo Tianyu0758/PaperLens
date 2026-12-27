@@ -1,0 +1,126 @@
+/* 共用控件、身份入口与工作台导航。桌面可折叠，窄屏用抽屉保留阅读空间。 */
+:root {
+  font: 16px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color: #202430; background: white;
+  --accent: #3568ee; --active: #245be2; --tint: #eaf0ff; --muted: #737985;
+  --line: #e6e8ee; --hover: #f1f3f7; --ink: #202430; --subtle: #f7f8fa;
+}
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #dcdfe7 transparent; }
+[hidden] { display:none !important; }
+.symbols { position:absolute; width:0; height:0; pointer-events:none; overflow:hidden; }
+body,h1,h2,h3,p { margin:0; }
+button,textarea,input,select { font:inherit; color:inherit; }
+button,select { cursor:pointer; }
+button { border:0; background:transparent; padding:0; transition: color .15s, background-color .15s, border-color .15s; }
+button:disabled { opacity:.6; cursor:default; }
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible {
+  outline:3px solid #4779ff55; outline-offset:2px;
+}
+.icon { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none; vertical-align:middle; }
+.i-mark { stroke:none; }
+.icon-button { display:inline-grid; place-items:center; color:#666e7e; width:34px; height:34px; border-radius:9px; flex:none; }
+.icon-button:hover { background:#e9ecf2; color:var(--ink); }
+.icon-button .icon { width:19px; height:19px; }
+.primary,.secondary,.quiet,.link { padding:9px 15px; font-weight:500; line-height:1.45; border-radius:10px; font-size:15px; }
+.primary { background:var(--accent); color:white; }
+.primary:hover:not(:disabled) { background:var(--active); }
+.secondary { border:1px solid #dce0e8; background:white; }
+.quiet { color:#535c6b; padding:8px 11px; }
+.secondary:hover,.quiet:hover { background:var(--hover); }
+.link { color:var(--active); }
+.link:hover { text-decoration:underline; }
+h1 { font-size:28px; letter-spacing:-.6px; line-height:1.4; }
+h2 { font-size:20px; }
+#hint, small,.muted { color:var(--muted); }
+#hint { margin:8px 0 28px; line-height:1.65; font-size:15px; }
+label { display:block; font-size:15px; font-weight:500; margin-bottom:18px; }
+input:not([type=checkbox],[type=radio]),#replacement,#scope-mode {
+  display:block; border:1px solid #dadee7; border-radius:11px; background:white; padding:12px 14px;
+  width:100%; margin-top:7px; color:inherit; font-size:16px; min-width:0;
+}
+input::placeholder,textarea::placeholder { color:#969dac; }
+input:read-only:not([type=checkbox],[type=radio]) { color:#697386; background:#f6f7fa; }
+input { accent-color:var(--accent); }
+.check { display:flex; align-items:center; gap:9px; margin-bottom:0; cursor:pointer; font-weight:400; }
+.check input { width:17px; height:17px; margin:0; }
+small { display:block; font-size:13px; margin-top:4px; }
+#remember small { margin-left:26px; }
+#notice { color:var(--active); font-size:15px; margin:8px 0; overflow-wrap:anywhere; }
+#notice.error { color:#b43738; }
+#notice:empty { display:none; }
+.workspace #notice { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); z-index:5; pointer-events:none;
+  background:white; border:1px solid var(--line); border-radius:13px; padding:10px 18px; box-shadow:0 5px 24px #202d4a15;
+  width:max-content; max-width:90%; }
+main { min-height:100svh; }
+.panel { min-width:0; position:relative; }
+.inner { width:100%; }
+main:not(.workspace) { display:flex; align-items:center; justify-content:center; padding:96px 24px 60px; }
+main:not(.workspace) .panel { width:min(386px,100%); margin-top:-4vh; }
+.auth-brand,.brand { font:650 22px/1.2 "Segoe UI",Arial,sans-serif; letter-spacing:-.85px; display:flex; gap:9px; align-items:center; }
+.auth-brand { position:absolute; top:24px; left:30px; }
+.auth-brand .icon,.brand .icon { width:31px; height:31px; }
+.form-logo { text-align:center; margin-bottom:16px; }
+.form-logo .icon { width:58px; height:58px; }
+main:not(.workspace) :is(h1,#hint,#notice) { text-align:center; }
+#submit,#password .primary,#retry { display:block; width:100%; padding:13px; margin-top:24px; font-size:16px; }
+#switch,#cancel { display:block; margin:12px auto 0; }
+#profile-avatar,.workspace :is(.form-logo,.auth-brand) { display:none; }
+.workspace { display:grid; grid-template-columns:254px minmax(0,1fr); height:100dvh; min-height:0; overflow:hidden; }
+.workspace.nav-hidden { grid-template-columns:minmax(0,1fr); }
+.workspace .panel { overflow:auto; min-height:0; }
+.workspace:not(.chat-on) .inner { max-width:880px; padding:58px 44px; margin:0 auto; }
+.workspace.library-on .inner { max-width:1190px; }
+.workspace:is([data-view=account],[data-view=password]) .inner { max-width:580px; padding-top:clamp(60px,11vh,128px); }
+#avatar,#profile-avatar { color:#315fce; background:#e1eaff; border-radius:50%; font-weight:600; }
+#avatar { width:34px; height:34px; display:grid; place-items:center; flex:none; }
+main[data-view=account] #profile-avatar { display:grid; place-items:center; font-size:24px; width:60px; height:60px; margin-bottom:18px; }
+#account .primary { padding:11px 24px; }
+#account-back { position:absolute; top:16px; left:22px; }
+.nav-hidden #account-back { left:54px; }
+.actions { display:flex; justify-content:space-between; margin-top:14px; }
+.actions button { padding-inline:0; }
+#logout { color:#be4141; }
+#side-nav { display:flex; flex-direction:column; min-height:0; width:254px; background:var(--subtle);
+  border-right:1px solid #eceef2; padding:0 14px 12px; overflow-y:auto; }
+.brand-row { display:flex; align-items:center; justify-content:space-between; height:77px; flex:none; padding:0 0 0 7px; }
+#nav-show { position:absolute; left:16px; top:16px; z-index:3; }
+#nav-hide .icon,#nav-show .icon { width:21px; height:21px; }
+.nav-group { display:grid; gap:3px; }
+.nav-group button,#chat-profile,.history-item,#find-results button {
+  width:100%; display:flex; align-items:center; gap:12px; padding:0 13px; height:43px; font-size:15px;
+  text-align:left; border-radius:11px; color:#333944;
+}
+.nav-group .icon { color:#555e6c; }
+.nav-group button:hover,#chat-profile:hover,.history-item:hover,#find-results button:hover,
+#chat-profile[aria-current=page] { background:#eaedf2; }
+#side-nav .nav-group [aria-current=page], #side-nav .nav-group [aria-current=page] .icon { background:var(--tint); color:var(--active); }
+#chat-new { font-weight:600; color:#275ce0; background:#e4ecff; margin:4px 0 9px; height:45px; }
+#chat-new .icon { color:inherit; }
+#chat-new:hover { background:#dae6ff; }
+kbd { color:#898f9d; font:12px/1.5 "Segoe UI",sans-serif; border:1px solid #dfe2e9; padding:0 5px; border-radius:5px; margin-left:auto; }
+.recent { margin-top:25px; flex:1; min-height:100px; overflow-y:auto; }
+#open-history { font-size:13px; color:#838996; padding:0 13px; height:31px; }
+#open-history:hover { color:var(--active); }
+#chat-history .muted { font-size:14px; margin:7px 13px; color:#989eaa; }
+.history-item,#find-results button { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; height:40px; }
+.history-item[aria-current=true] { background:#e7ebf2; color:#171c26; }
+.lower { margin:12px 0; }
+#chat-profile { height:56px; flex:none; position:relative; font-weight:500; gap:10px; padding:0 10px; }
+#chat-profile::before { content:""; position:absolute; left:5px; right:5px; top:-6px; height:1px; background:#e3e6ec; }
+#account-name { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#chat-profile .icon { margin-left:auto; color:#717985; }
+dialog { width:min(520px,93vw); max-height:88dvh; padding:24px; overflow:auto; border:1px solid var(--line);
+  color:var(--ink); border-radius:18px; box-shadow:0 18px 78px #1b274221; }
+dialog::backdrop { background:#1b253852; }
+#history-search { width:min(570px,94vw); }
+#find-results { overflow-y:auto; max-height:50vh; margin-top:18px; }
+@media(max-width:800px) {
+  .workspace { grid-template-columns:minmax(0,1fr); }
+  #side-nav { position:fixed; z-index:12; inset:0 auto 0 0; width:min(300px,85vw); }
+  #nav-mask { position:fixed; inset:0; background:#18203355; z-index:11; }
+  #nav-show { top:13px; left:9px; }
+  .workspace:not(.chat-on) .inner { padding:68px 20px 28px; }
+  .auth-brand { top:20px; left:19px; }
+  kbd { display:none; }
+  #remember small { font-size:13px; }
+}

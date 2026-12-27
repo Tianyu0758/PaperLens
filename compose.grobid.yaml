@@ -1,0 +1,8 @@
+# 可选的论文结构解析服务，单独命名，不接管已存在的其他 Grobid 容器。
+name: paperlens2-parser
+services:
+  grobid:
+    image: lfoppiano/grobid:0.8.0
+    init: true
+    ports:
+      - "127.0.0.1:${PAPERLENS_GROBID_PORT:-8070}:8070"

@@ -1,0 +1,12 @@
+tests/test_chat.py::test_idempotence_and_single_active
+tests/test_task_foundation.py::test_competing_consumers
+tests/test_task_foundation.py::test_takeover_fences_writer_and_reuses_deadline
+tests/test_task_foundation.py::test_expiry_before_start_and_no_billing
+tests/test_task_foundation.py::test_expiry_during_commit_rolls_back
+tests/test_task_foundation.py::test_refresh_sse_and_user_decision
+tests/test_qa_streams.py::test_redis_replay_restart_and_charge
+tests/test_qa_streams.py::test_worker_exit_after_send
+tests/test_rag_streams.py::test_resume_after_index_commit
+tests/test_research_streams.py::test_confirmed_outline_resumes_without_model
+tests/test_queue_pressure.py::test_overload_and_rebuild
+tests/test_phase5_reliability.py

@@ -1,0 +1,58 @@
+/* 个人资料和模型设置共用账号页。配置列表以整行显示，手机上操作和测试结果自动换行。 */
+.models-on .primary, .models-on .secondary { width: auto; margin: 0; padding: 10px 18px; font-size: 16px; }
+.models-on .primary { font-weight: 500; }
+#model-toolbar, .tools, .config-line, .key-row, .editor-actions {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+}
+#model-toolbar { border-top: 1px solid var(--line); padding: 20px 0; }
+.tools { justify-content: flex-start; }
+#back-profile { padding-left: 0; }
+#models h2 { font-size: 21px; margin: 0; overflow-wrap: anywhere; }
+#models p { margin: 5px 0; font-size: 16px; overflow-wrap: anywhere; }
+.config-card { border: 1px solid var(--line); border-radius: 13px; margin: 0 0 15px; padding: 18px 22px; }
+.config-card .quiet { padding: 6px 9px; }
+.badge {
+  font-size: 14px; font-weight: 500; padding: 3px 10px; display: inline-block;
+  border-radius: 6px; margin-left: 12px; background: var(--tint); color: var(--active); vertical-align: middle;
+}
+.remove, .failed { color: #a83e30; }
+.model-info { display: flex; gap: 4px 16px; flex-wrap: wrap; font-weight: 500; }
+.model-info span { color: var(--muted); white-space: nowrap; }
+.address, .when, .empty p, .not_tested { color: var(--muted); }
+.report { background: var(--subtle); border-radius: 9px; padding: 12px 16px; margin-top: 16px; }
+#models .when { font-size: 14px; margin: 0 0 6px; }
+.check-results { display: flex; flex-wrap: wrap; column-gap: 9%; row-gap: 6px; font-size: 15px; }
+.check-results strong { font-weight: 600; margin-left: 9px; display: inline-block; }
+.passed { color: #176449; }
+.unknown, .explain { color: #8a5215; }
+#models .explain { margin-top: 8px; font-size: 15px; }
+.empty { text-align: center; padding: 56px 20px; background: var(--subtle); border-radius: 12px; }
+#models .empty h2 { margin-bottom: 14px; }
+#config-editor { padding-top: 20px; border-top: 1px solid var(--line); }
+#models #editor-title { margin-bottom: 18px; }
+.config-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#models small { padding-left: 0; margin-top: 7px; }
+.key-row { justify-content: flex-start; font-size: 16px; gap: 16px; }
+#key-saved { color: var(--muted); }
+.editor-actions { justify-content: flex-end; gap: 12px; margin-top: 24px; }
+#config-confirm { border: none; border-radius: 15px; width: min(440px, 92vw); color: var(--ink); padding: 28px; }
+#config-confirm::backdrop { background: #1b253852; }
+#models #confirm-message { white-space: pre-line; margin: 15px 0; }
+#replacement {
+  display: block; width: 100%; padding: 10px; border: 1px solid #dce0e8;
+  border-radius: 8px; background: white; font: inherit; color: inherit; margin-top: 6px;
+}
+#confirm-action.danger { background: #9e392e; }
+@media (max-width: 770px) {
+  .models-on h1 { font-size: 28px; }
+  .config-fields { grid-template-columns: 1fr; gap: 0; }
+  .config-card { padding: 15px; }
+  .config-card .quiet { padding: 5px 4px; }
+  .check-results { display: grid; }
+  .check-results strong { float: right; }
+  .editor-actions { gap: 8px; }
+  .models-on .primary, .models-on .secondary { padding: 10px 12px; }
+  #model-toolbar { padding: 14px 0; }
+  #model-toolbar .quiet { padding-inline: 4px; }
+  #models .editor-actions > button { flex: 1 0 auto; }
+}

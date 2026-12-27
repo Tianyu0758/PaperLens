@@ -1,0 +1,46 @@
+/* 删除预览、确认与回收站都显示具体对象和恢复期限，用文字与颜色共同区分危险操作。 */
+#trash-dialog { width:min(94vw,780px); max-height:89vh; overflow-wrap:anywhere; padding:0 24px;
+  border:1px solid var(--line); border-radius:16px; font-size:16px; color:inherit; line-height:1.55; }
+#trash-dialog::backdrop { background:#1b253852; }
+#trash-dialog header, #trash-actions { position:sticky; background:white; z-index:1; }
+#trash-dialog header { top:0; border-bottom:1px solid var(--line); }
+#trash-title { font-size:22px; margin:16px 0; }
+#trash-actions { bottom:0; margin-top:14px; display:flex; align-items:center; flex-wrap:wrap;
+  gap:9px; justify-content:flex-end; padding:14px 0; border-top:1px solid var(--line); }
+#trash-actions button { margin:0; width:auto; padding:9px 13px; font-size:16px; }
+#trash-dialog .quiet { padding:6px; }
+#trash-error:empty { display:none; }
+#trash-error { scroll-margin-bottom:100px; }
+.bin-note { color:#535c6b; }
+.bin-group { border:1px solid var(--line); border-radius:10px; margin:10px 0; }
+.bin-group summary { font-size:16px; font-weight:600; background:var(--subtle); padding:10px 13px;
+  border-radius:10px; cursor:pointer; color:var(--active); }
+.bin-name { flex:1 1 220px; min-width:0; }
+.bin-name strong { font-size:16px; font-weight:550; }
+.bin-name p { margin:3px 0 0; font-size:14px; }
+.bin-group > .bin-name, .bin-group > p { padding:10px 14px; }
+.bin-tools, .bin-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.bin-tools > strong { margin-right:auto; }
+.bin-row { padding:10px 14px; margin:0; }
+.bin-row + .bin-row, .bin-name + .bin-name { border-top:1px solid var(--line); }
+.bin-row input { width:19px; height:19px; flex-shrink:0; accent-color:var(--accent); }
+label.bin-row:has(input:checked) { background:var(--tint); }
+label.bin-row { cursor:pointer; flex-wrap:nowrap; }
+.bin-row select { background:white; color:var(--accent); padding:7px; font:inherit; font-size:15px;
+  border:1px solid #dce0e8; border-radius:7px; }
+.bin-row select.bin-remove { background:#fff2ed; color:#902b19; border-color:#d6ad9d; }
+.bin-danger { background:#a03627; color:white; border-radius:9px; font-weight:600; }
+.bin-danger:hover { background:#81271f; }
+button.trash-link, .file-actions button.trash-link { color:#993a2b; }
+.bin-total { background:var(--tint); padding:10px 12px; border-radius:9px; color:var(--active); font-weight:600; }
+.bin-warning, #deleted-source { background:#fff5e9; color:#7f4417; border-radius:9px; padding:9px 12px; }
+#deleted-source { margin:5px 0; font-size:15px; }
+#deleted-source button { padding:4px; }
+@media(max-width:560px) {
+  #trash-dialog { padding:0 14px; }
+  #trash-actions { gap:6px; }
+  #trash-actions button { font-size:15px; padding:8px 9px; }
+  .bin-row { padding:9px 10px; gap:7px; }
+  .bin-tools { gap:4px; }
+  .chat-center > .chat-bar { flex-wrap:wrap; }
+}

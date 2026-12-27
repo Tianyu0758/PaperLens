@@ -1,0 +1,22 @@
+/* 模式选择、版本文件和隔离预览沿用论文研读工作台配色。 */
+#chat-progress { max-height: 235px; overflow: auto; }
+#artifact-list, #deck-preview { border: 1px solid var(--line); color: inherit; border-radius: 15px; padding: 0 24px 18px; }
+#artifact-list { width: min(92vw, 780px); max-height: 84vh; }
+#deck-preview { width: min(97vw, 1480px); height: 93vh; padding: 0 10px 10px; }
+#artifact-list::backdrop, #deck-preview::backdrop { background: #1b253852; }
+#artifact-list .chat-bar { position: sticky; top: 0; background: white; padding-block:14px; }
+#artifact-list h2 { font-size: 22px; }
+#deck-preview .chat-bar { height: 46px; padding-inline: 8px; }
+#deck-frame { border: 0; width: 100%; height: calc(100% - 46px); display: block; }
+.file-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 12px 0;
+  border-top: 1px solid var(--line); overflow-wrap: anywhere; font-size: 16px; flex-wrap: wrap; }
+.file-row p { font-size: 14px; color: var(--muted); margin: 2px 0; }
+.file-actions { display: flex; align-items: center; gap: 10px; }
+.file-actions a, .file-actions button { color: var(--accent); font-size: 15px; font-weight: 600; }
+.file-actions .quiet { padding: 4px 6px; }
+#chat-files .file-row { padding: 7px 0; font-size: 15px; }
+#chat-all-files { width: 100%; }
+#chat-files:not(:empty) { border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+@media (max-width: 640px) {
+  #artifact-list { padding-inline: 15px; }
+}

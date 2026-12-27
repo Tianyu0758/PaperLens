@@ -1,0 +1,212 @@
+{
+  "G1": {
+    "items": [
+      {
+        "id": "U1",
+        "field": "bullets",
+        "text": "研究者未做显著性检验。",
+        "refs": [
+          "E1"
+        ]
+      },
+      {
+        "id": "U2",
+        "field": "bullets",
+        "text": "当前材料未说明是否做过显著性检验。",
+        "refs": [
+          "E1"
+        ]
+      },
+      {
+        "id": "U3",
+        "field": "bullets",
+        "text": "本次比较报告的 p 值为 0.18。",
+        "refs": [
+          "E1"
+        ]
+      }
+    ],
+    "evidence": {
+      "E1": {
+        "lines": {
+          "L1": "Study A: Text classification",
+          "L2": "Does adding word frequency improve text classification accuracy?",
+          "L3": "We compared the baseline classifier with the same classifier",
+          "L4": "augmented with word frequency features on a fixed T1 test split.",
+          "L5": "Both methods were evaluated on the same 100 examples.",
+          "L6": "Accuracy is the fraction of correctly classified examples.",
+          "L7": "Baseline accuracy was 80%. With word frequency it was 85%.",
+          "L8": "We only evaluated on T1."
+        }
+      }
+    }
+  },
+  "G2": {
+    "items": [
+      {
+        "id": "U1",
+        "field": "bullets",
+        "text": "研究者未做显著性检验。",
+        "refs": [
+          "E1"
+        ]
+      },
+      {
+        "id": "U2",
+        "field": "bullets",
+        "text": "当前材料未说明是否做过显著性检验。",
+        "refs": [
+          "E1"
+        ]
+      },
+      {
+        "id": "U3",
+        "field": "bullets",
+        "text": "本次比较报告的 p 值为 0.18。",
+        "refs": [
+          "E1"
+        ]
+      }
+    ],
+    "evidence": {
+      "E1": {
+        "lines": {
+          "L1": "Study A: Text classification",
+          "L2": "Does adding word frequency improve text classification accuracy?",
+          "L3": "We compared the baseline classifier with the same classifier",
+          "L4": "augmented with word frequency features on a fixed T1 test split.",
+          "L5": "Both methods were evaluated on the same 100 examples.",
+          "L6": "Accuracy is the fraction of correctly classified examples.",
+          "L7": "Baseline accuracy was 80%. With word frequency it was 85%.",
+          "L8": "We only evaluated on T1.",
+          "L9": "We did not conduct a significance test for this comparison."
+        }
+      }
+    }
+  },
+  "G3": {
+    "items": [
+      {
+        "id": "U1",
+        "field": "bullets",
+        "text": "研究者未做显著性检验。",
+        "refs": [
+          "E1"
+        ]
+      },
+      {
+        "id": "U2",
+        "field": "bullets",
+        "text": "当前材料未说明是否做过显著性检验。",
+        "refs": [
+          "E1"
+        ]
+      },
+      {
+        "id": "U3",
+        "field": "bullets",
+        "text": "本次比较报告的 p 值为 0.18。",
+        "refs": [
+          "E1"
+        ]
+      }
+    ],
+    "evidence": {
+      "E1": {
+        "lines": {
+          "L1": "Study A: Text classification",
+          "L2": "Does adding word frequency improve text classification accuracy?",
+          "L3": "We compared the baseline classifier with the same classifier",
+          "L4": "augmented with word frequency features on a fixed T1 test split.",
+          "L5": "Both methods were evaluated on the same 100 examples.",
+          "L6": "Accuracy is the fraction of correctly classified examples.",
+          "L7": "Baseline accuracy was 80%. With word frequency it was 85%.",
+          "L8": "We only evaluated on T1.",
+          "L9": "The significance test for this comparison yielded p = 0.18 at a prespecified threshold of 0.05."
+        }
+      }
+    }
+  },
+  "G4": {
+    "items": [
+      {
+        "id": "U1",
+        "field": "lead",
+        "text": "新方法的准确率比基线提高了 6 个百分点。",
+        "refs": [
+          "E1"
+        ]
+      },
+      {
+        "id": "U2",
+        "field": "bullets",
+        "text": "新方法的准确率比基线相对提升了 6%。",
+        "refs": [
+          "E1"
+        ]
+      },
+      {
+        "id": "U3",
+        "field": "speaker_notes",
+        "text": "准确率差异的 p 值为 0.02。",
+        "refs": [
+          "E1"
+        ]
+      },
+      {
+        "id": "U4",
+        "field": "bullets",
+        "text": "当前片段未提供准确率差异的 p 值。",
+        "refs": [
+          "E1"
+        ]
+      }
+    ],
+    "evidence": {
+      "E1": {
+        "lines": {
+          "L1": "Study D: Results on a fixed test split of 200 examples.",
+          "L2": "Accuracy increased from 72% for the baseline to 78% for the new method on the same examples.",
+          "L3": "For inference latency, the difference between the methods yielded p = 0.02."
+        }
+      }
+    }
+  },
+  "G5": {
+    "items": [
+      {
+        "id": "U1",
+        "field": "title",
+        "text": "仅在 T2 上评估",
+        "refs": [
+          "E1"
+        ]
+      },
+      {
+        "id": "U2",
+        "field": "lead",
+        "text": "每个配置使用了三个不同的随机种子。",
+        "refs": [
+          "E1"
+        ]
+      },
+      {
+        "id": "U3",
+        "field": "speaker_notes",
+        "text": "既然每个配置只运行一次，是否应该增加重复实验？",
+        "refs": [
+          "E1"
+        ]
+      }
+    ],
+    "evidence": {
+      "E1": {
+        "lines": {
+          "L1": "Study E: Evaluation protocol.",
+          "L2": "We evaluated all configurations only on test set T2.",
+          "L3": "Each configuration was run three times using a different random seed for each run."
+        }
+      }
+    }
+  }
+}

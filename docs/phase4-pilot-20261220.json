@@ -1,0 +1,115 @@
+{
+  "mode": "offline_fixture",
+  "external_calls": 0,
+  "mock_requests": 15,
+  "paper_sha256": "051937e825db1c32aa51acdbbcaa5fa52df5557bb0aff04b75027694dc62786c",
+  "retrieval": "pypdf + BM25",
+  "cases": [
+    {
+      "case": "Q1",
+      "planned_turns": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "question": "请用一句中文说明这篇论文用了哪些实验数据集，并在结论后标明来源。",
+          "run_id": "473b323d-dd53-4e02-9ae8-05edfe057448",
+          "elapsed_ms": 187,
+          "mock_requests": 2,
+          "tools": [
+            "search_paper"
+          ],
+          "failed_tools": [],
+          "cited_numbers": [
+            1
+          ],
+          "fixture_answer": "论文使用了 Europarl 和 MultiUN 两个实验数据集 [1]。",
+          "cited_pages": [
+            4
+          ]
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "Q2",
+      "planned_turns": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "question": "新方法比基线提升了多少个百分点？差异显著吗？请给出具体 p 值和出处。",
+          "run_id": "99e68c77-f2f5-47cd-bad1-796e94508ba1",
+          "elapsed_ms": 157,
+          "mock_requests": 2,
+          "tools": [
+            "search_paper"
+          ],
+          "failed_tools": [],
+          "cited_numbers": [
+            1
+          ],
+          "fixture_answer": "准确率从 80% 提高到 85%，提升了 5 个百分点 [1]。材料没有报告显著性检验，无法判断差异是否显著，也无法给出具体 p 值。",
+          "cited_pages": [
+            1
+          ]
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "H1",
+      "planned_turns": 3,
+      "turns": [
+        {
+          "turn": 1,
+          "question": "给组会准备四页汇报，按研究问题、方法、结果、局限来讲。",
+          "run_id": "1ff5d76e-5494-45ce-87c4-6448f6bab814",
+          "elapsed_ms": 422,
+          "mock_requests": 6,
+          "tools": [
+            "list_artifacts",
+            "search_paper",
+            "plan_presentation"
+          ],
+          "failed_tools": [],
+          "delivery": "outline",
+          "version": 1
+        },
+        {
+          "turn": 2,
+          "question": "可以",
+          "run_id": "34b065dc-b991-464b-aa5a-4ae942cd20ab",
+          "elapsed_ms": 2453,
+          "mock_requests": 0,
+          "tools": [
+            "render_presentation",
+            "preview_presentation"
+          ],
+          "failed_tools": [],
+          "delivery": "html",
+          "version": 1,
+          "browser_pages": 4,
+          "page_2_title": "研究方法"
+        },
+        {
+          "turn": 3,
+          "question": "只把第 2 页标题改成实验设计",
+          "run_id": "03803427-821e-4a8b-b8cf-663810ab4fbd",
+          "elapsed_ms": 2422,
+          "mock_requests": 5,
+          "tools": [
+            "list_artifacts",
+            "plan_presentation",
+            "render_presentation",
+            "preview_presentation"
+          ],
+          "failed_tools": [],
+          "delivery": "html",
+          "version": 2,
+          "browser_pages": 4,
+          "page_2_title": "实验设计"
+        }
+      ],
+      "status": "passed"
+    }
+  ]
+}

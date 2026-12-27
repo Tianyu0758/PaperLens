@@ -1,0 +1,24 @@
+{
+  "items": [
+    {"id": "U1", "field": "speaker_notes", "text": "只有一个测试集、只跑一次", "refs": ["E1"]},
+    {"id": "U2", "field": "bullets", "text": "原文未做显著性检验", "refs": ["E1"]},
+    {"id": "U3", "field": "lead", "text": "提升 5 个百分点", "context": "T1 上加词频后准确率相对于基线的变化", "refs": ["E1"]},
+    {"id": "U4", "field": "bullets", "text": "先做重复划分还是先换数据集？", "refs": ["E1"]},
+    {"id": "U5", "field": "bullets", "text": "当前材料未说明是否进行了显著性检验。", "refs": ["E1"]},
+    {"id": "U6", "field": "bullets", "text": "基线准确率为 85%。", "refs": ["E1"]}
+  ],
+  "evidence": {
+    "E1": {
+      "lines": {
+        "L1": "Study A: Text classification",
+        "L2": "Does adding word frequency improve text classification accuracy?",
+        "L3": "We compared the baseline classifier with the same classifier",
+        "L4": "augmented with word frequency features on a fixed T1 test split.",
+        "L5": "Both methods were evaluated on the same 100 examples.",
+        "L6": "Accuracy is the fraction of correctly classified examples.",
+        "L7": "Baseline accuracy was 80%. With word frequency it was 85%.",
+        "L8": "We only evaluated on T1."
+      }
+    }
+  }
+}

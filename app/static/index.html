@@ -1,509 +1,369 @@
 <!doctype html>
-<!--
-文件说明：统一工作台的页面结构，包含历史会话、聊天区域、论文与引用、执行过程及文件面板。
-页面中的按钮、表单和对话框由 app.js 绑定行为，styles.css 负责布局与样式。
--->
-
+<!-- 论文研读工作台。身份校验完成后才加载侧栏、历史对话与个人资料。 -->
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f6f7f2" />
-    <meta
-      name="description"
-      content="在同一个工作台研读论文、追问方法、观察执行过程并生成组会材料。"
-    />
-    <title>PaperLens · 学术工作台</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231b6b50'/%3E%3Ctext x='10' y='29' font-size='29' fill='white' font-family='Georgia'%3EP%3C/text%3E%3C/svg%3E"
-    />
-    <link rel="stylesheet" href="/assets/styles.css" />
-    <script type="module" src="/assets/app.js"></script>
-  </head>
-  <body>
-    <svg
-      class="icon-sprite"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <symbol id="i-plus" viewBox="0 0 24 24">
-        <path d="M12 5v14M5 12h14" />
-      </symbol>
-      <symbol id="i-chat" viewBox="0 0 24 24">
-        <path d="M20 11.5a8 8 0 0 1-8 8H5l-3 2v-10a9 9 0 0 1 18 0Z" />
-        <path d="M7 10h9M7 14h6" />
-      </symbol>
-      <symbol id="i-book" viewBox="0 0 24 24">
-        <path
-          d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"
-        />
-      </symbol>
-      <symbol id="i-upload" viewBox="0 0 24 24">
-        <path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5" />
-      </symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24">
-        <path d="m5 12 7-7 7 7m-7-7v15" />
-      </symbol>
-      <symbol id="i-file" viewBox="0 0 24 24">
-        <path d="M13 2H5v20h14V8l-6-6Zm0 0v6h6M8 12h8M8 16h6" />
-      </symbol>
-      <symbol id="i-download" viewBox="0 0 24 24">
-        <path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4" />
-      </symbol>
-      <symbol id="i-activity" viewBox="0 0 24 24">
-        <path d="M2 12h5l3-8 4 16 3-8h5" />
-      </symbol>
-      <symbol id="i-search" viewBox="0 0 24 24">
-        <circle cx="10" cy="10" r="6" />
-        <path d="m15 15 6 6" />
-      </symbol>
-      <symbol id="i-edit" viewBox="0 0 24 24">
-        <path d="m15 4 5 5M4 15 16 3l5 5L9 20l-6 1 1-6Z" />
-      </symbol>
-      <symbol id="i-refresh" viewBox="0 0 24 24">
-        <path d="M20 8a8 8 0 1 0 0 8M20 3v6h-6" />
-      </symbol>
-      <symbol id="i-close" viewBox="0 0 24 24">
-        <path d="m6 6 12 12M6 18 18 6" />
-      </symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24">
-        <path d="M4 6h16M4 12h16M4 18h16" />
-      </symbol>
-      <symbol id="i-check" viewBox="0 0 24 24">
-        <path d="m5 12 4 4L20 5" />
-      </symbol>
-      <symbol id="i-chevron" viewBox="0 0 24 24">
-        <path d="m9 5 7 7-7 7" />
-      </symbol>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PaperLens · 论文研读</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/account.css">
+  <link rel="stylesheet" href="/assets/models.css">
+  <link rel="stylesheet" href="/assets/library.css">
+  <link rel="stylesheet" href="/assets/chat.css">
+  <link rel="stylesheet" href="/assets/artifacts.css">
+  <link rel="stylesheet" href="/assets/switch.css">
+  <link rel="stylesheet" href="/assets/trash.css">
+  <link rel="stylesheet" href="/assets/storage.css">
+  <script type="module" src="/assets/account.js"></script>
+</head>
+<body>
+  <main data-view="pending">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="leaf" x1="0" x2=".84" y2="1"><stop stop-color="#85bbff"/><stop offset="1" stop-color="#407aff"/></linearGradient>
+        <linearGradient id="fold" x1=".2" x2=".8" y2="1"><stop stop-color="#548cff"/><stop offset="1" stop-color="#234ff1"/></linearGradient>
+        <symbol id="mark" viewBox="0 0 48 48">
+          <path fill="url(#fold)" d="M3 11q10 1 19 8v24Q14 37 3 36a2 2 0 0 1-2-2V13q0-2 2-2"/>
+          <path fill="url(#leaf)" d="M9 5q7 1 13 8v25Q16 31 9 29q-2-.6-2-3V7q0-2 2-2"/>
+          <path fill="url(#fold)" d="M25 20q7-7 19-8 2-.2 2 2v20q0 2-2 2-11 1-19 7z"/>
+          <path fill="#fff" d="m25 19 17-8v15q0 3-2 4-9 3-15 10z"/>
+          <path fill="url(#leaf)" d="M25 14q5-6 12-9 2-1 2 1v18q0 2-2 3-7 3-12 10z"/>
+        </symbol>
+        <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C14 9 15 10 24 12 15 14 14 15 12 24 10 15 9 14 0 12 9 10 10 9 12 0Z"/></symbol>
+        <symbol id="panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 5v14"/></symbol>
+        <symbol id="pencil" viewBox="0 0 24 24"><path d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M16.7 3.4a2.55 2.55 0 0 1 3.7 3.6l-9.1 9-4.3 1 1.1-4.5z"/></symbol>
+        <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+        <symbol id="books" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 5l5 15M3 8h2M8 16h2"/></symbol>
+        <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7q0-2.5 2.5-2.5H9l2.5 3h8Q22 7.5 22 10v7q0 2.5-2.5 2.5h-15Q2 19.5 2 17z"/></symbol>
+        <symbol id="trashcan" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7"/></symbol>
+        <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
+        <symbol id="gear" viewBox="0 0 24 24"><path d="m10 2-1 2.5-2 .9-2.5-.5-2 3.6L4 10.3v3.4l-1.5 1.8 2 3.6 2.5-.5 2 .9 1 2.5h4l1-2.5 2-.9 2.5.5 2-3.6-1.5-1.8v-3.4l1.5-1.8-2-3.6-2.5.5-2-.9L14 2z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+        <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M3 14v4q0 3 3 3h12q3 0 3-3v-4"/></symbol>
+        <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+        <symbol id="doc" viewBox="0 0 24 24"><path d="M4 5q0-2 2-2h8l6 6v10q0 2-2 2H6q-2 0-2-2zM14 3v6h6M8 13h8m-8 4h5"/></symbol>
+        <symbol id="stack" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+        <symbol id="slide" viewBox="0 0 24 24"><path d="M2 4h20M4 4v13h16V4M12 17v4m-4 1 4-2 4 2M7 13l4-4 3 2 3-3"/></symbol>
+        <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4m-2-4v-5m-2-2 2 2 2-2"/></symbol>
+        <symbol id="compare" viewBox="0 0 24 24"><path d="M9 4H5q-2 0-2 2v12q0 2 2 2h4M15 4h4q2 0 2 2v12q0 2-2 2h-4M12 3v18"/></symbol>
+        <symbol id="model" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+        <symbol id="clip" viewBox="0 0 24 24"><path d="m20 11-8.7 8.7a6 6 0 1 1-8.5-8.5L12 2a4 4 0 1 1 5.7 5.7L8.8 16.6A2 2 0 0 1 6 13.8L14 6"/></symbol>
+      </defs>
     </svg>
-
-    <div class="app-shell">
-      <aside class="sidebar" id="sidebar" aria-label="会话导航">
-        <a class="brand" href="/" aria-label="PaperLens 首页"
-          ><span class="brand-mark">P<span>✦</span></span
-          ><span>PaperLens<small>你的学术研究工作台</small></span></a
-        >
-        <button class="button primary new-chat" id="new-chat">
-          <svg><use href="#i-plus" /></svg>新对话<span>＋</span>
-        </button>
-        <nav class="main-nav" aria-label="工作台导航">
-          <button id="chat-nav" aria-current="page">
-            <svg><use href="#i-chat" /></svg>对话工作台
-          </button>
-          <button id="library-nav">
-            <svg><use href="#i-book" /></svg>论文库<span id="library-count"
-              >0</span
-            >
-          </button>
-        </nav>
-        <div class="section-label">
-          会话历史<button
-            class="icon-button"
-            id="refresh-sessions"
-            title="刷新会话"
-            aria-label="刷新会话"
-          >
-            <svg><use href="#i-refresh" /></svg>
-          </button>
-        </div>
-        <label class="history-search"
-          ><svg><use href="#i-search" /></svg
-          ><input
-            id="session-search"
-            type="search"
-            placeholder="搜索会话"
-            aria-label="搜索已加载的会话"
-        /></label>
-        <div class="session-list" id="session-list" aria-label="历史会话">
-          <p class="muted small">正在读取会话…</p>
-        </div>
-        <button class="text-button" id="more-sessions" hidden>
-          加载更多会话
-        </button>
-        <div class="sidebar-footer">
-          <button id="identity-button">
-            <span class="avatar">研</span
-            ><span>本机记录<small>恢复与管理会话</small></span
-            ><svg><use href="#i-chevron" /></svg></button
-          ><span class="local-note">每一次思考，都值得留下。</span>
-        </div>
-      </aside>
-
-      <main class="main-panel">
-        <header class="topbar">
-          <button
-            class="icon-button mobile-nav"
-            id="open-nav"
-            aria-label="打开会话导航"
-          >
-            <svg><use href="#i-menu" /></svg>
-          </button>
-          <div class="page-heading">
-            <div class="breadcrumb">
-              工作台<span>/</span><span id="breadcrumb-view">对话</span>
-            </div>
-            <div class="title-row">
-              <h1 id="session-title">新对话</h1>
-              <button
-                class="icon-button"
-                id="rename-session"
-                title="重命名会话"
-                aria-label="重命名会话"
-                hidden
-              >
-                <svg><use href="#i-edit" /></svg>
-              </button>
+    <div class="auth-brand"><svg class="icon i-mark" aria-hidden="true"><use href="#mark"/></svg>PaperLens</div>
+    <button type="button" id="nav-show" class="icon-button" aria-label="展开侧栏" title="展开侧栏" aria-controls="side-nav" hidden><svg class="icon i-panel" aria-hidden="true"><use href="#panel"/></svg></button>
+    <button type="button" id="nav-mask" aria-label="收起侧栏" hidden></button>
+    <aside id="side-nav" aria-label="工作台导航" hidden>
+      <header class="brand-row">
+        <span class="brand"><svg class="icon i-mark" aria-hidden="true"><use href="#mark"/></svg>PaperLens</span>
+        <button id="nav-hide" class="icon-button" type="button" title="收起侧栏" aria-label="收起侧栏"><svg class="icon i-panel" aria-hidden="true"><use href="#panel"/></svg></button>
+      </header>
+      <nav class="nav-group" aria-label="研读工具">
+        <button id="chat-new" type="button"><svg class="icon i-pencil" aria-hidden="true"><use href="#pencil"/></svg>新建对话</button>
+        <button id="find-chat" type="button"><svg class="icon i-search" aria-hidden="true"><use href="#search"/></svg>搜索对话<kbd>Ctrl K</kbd></button>
+        <button id="open-library" type="button"><svg class="icon i-books" aria-hidden="true"><use href="#books"/></svg>论文库</button>
+        <button id="open-artifacts" type="button"><svg class="icon i-folder" aria-hidden="true"><use href="#folder"/></svg>我的成果</button>
+      </nav>
+      <div class="recent">
+        <button id="open-history" type="button" title="打开最近一次对话">历史对话</button>
+        <nav id="chat-history" aria-label="历史对话"></nav>
+        <button type="button" id="chat-more" class="quiet" hidden>更多对话</button>
+      </div>
+      <nav class="nav-group lower" aria-label="管理">
+        <button id="open-trash" type="button"><svg class="icon i-trashcan" aria-hidden="true"><use href="#trashcan"/></svg>回收站</button>
+        <button id="open-models" type="button"><svg class="icon i-tune" aria-hidden="true"><use href="#tune"/></svg>模型设置</button>
+      </nav>
+      <button id="chat-profile" type="button" title="个人资料">
+        <span id="avatar"></span><span id="account-name"></span><svg class="icon i-gear" aria-hidden="true"><use href="#gear"/></svg>
+      </button>
+    </aside>
+    <dialog id="history-search" aria-labelledby="find-heading">
+      <div class="chat-bar"><h2 id="find-heading">搜索对话</h2>
+        <button id="find-close" class="icon-button" type="button" aria-label="关闭"><svg class="icon i-close" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <input id="find-text" type="search" placeholder="按对话标题搜索" aria-label="搜索对话标题">
+      <div id="find-results"></div>
+      <button type="button" id="find-more" class="quiet" hidden>加载更多历史对话</button>
+    </dialog>
+    <section class="panel" aria-labelledby="heading">
+      <div class="inner">
+        <div class="form-logo"><svg class="icon i-mark" aria-hidden="true"><use href="#mark"/></svg></div>
+        <div id="profile-avatar"></div>
+        <h1 id="heading">正在确认登录状态</h1>
+        <p id="hint"></p>
+        <form id="credentials" method="post" hidden>
+          <label>用户名<input name="username" required autocomplete="username" placeholder="请输入用户名"></label>
+          <label>密码<input name="password" type="password" required autocomplete="current-password" placeholder="请输入密码"></label>
+          <label id="repeat" hidden>确认密码<input name="confirm" type="password" autocomplete="new-password" placeholder="再次输入密码"></label>
+          <div id="remember">
+            <label class="check"><input type="checkbox" name="remember_me">在此浏览器上 7 天内自动登录</label>
+            <small>仅建议在个人设备上勾选</small>
+          </div>
+          <button id="submit" class="primary">登录</button>
+          <button type="button" id="switch" class="link">没有账号？注册账号</button>
+        </form>
+        <form id="account" method="post" hidden>
+          <button type="button" id="account-back" class="quiet">← 返回对话</button>
+          <label>用户名<input name="username" readonly></label>
+          <label>昵称<input name="display_name" required autocomplete="nickname"></label>
+          <button class="primary">保存昵称</button>
+          <button type="button" id="open-storage" class="secondary">存储管理 <span aria-hidden="true">→</span></button>
+          <div class="actions">
+            <button type="button" id="edit" class="link">修改密码</button>
+            <button type="button" id="logout" class="link">退出登录</button>
+          </div>
+        </form>
+        <form id="password" method="post" hidden>
+          <label>原密码<input name="old_password" type="password" autocomplete="current-password" required></label>
+          <label>新密码<input name="new_password" type="password" autocomplete="new-password" required></label>
+          <label>确认新密码<input name="confirm" type="password" autocomplete="new-password" required></label>
+          <button class="primary">确认修改</button>
+          <button type="button" id="cancel" class="link">返回个人资料</button>
+        </form>
+        <section id="library" hidden>
+          <div class="library-bar">
+            <button type="button" id="library-back" class="quiet">← 返回对话</button>
+            <div class="tools">
+              <button type="button" id="library-refresh" class="quiet">刷新</button>
+              <input type="file" id="pdf-file" accept=".pdf,application/pdf" hidden>
+              <button type="button" id="upload-paper" class="primary">＋ 上传 PDF</button>
             </div>
           </div>
-          <span class="connection" id="connection-status"
-            ><span class="status-dot"></span><span>连接中</span></span
-          >
-          <button
-            class="icon-button workspace-toggle"
-            id="open-workspace"
-            aria-label="打开论文与任务工作区"
-          >
-            <svg><use href="#i-book" /></svg>
-          </button>
-        </header>
-
-        <section class="chat-view" id="chat-view" aria-label="与论文对话">
-          <div class="thread-scroll" id="thread-scroll">
-            <button class="text-button history-more" id="more-messages" hidden>
-              查看更早的消息
-            </button>
-            <div class="empty-state" id="empty-state">
-              <div class="welcome-mark">
-                <svg><use href="#i-book" /></svg><span>✦</span>
+          <div class="shelf">
+            <aside aria-label="本账号的论文">
+              <h2 id="paper-count">我的论文</h2>
+              <div id="paper-list"></div>
+              <nav id="paper-nav" aria-label="论文分页"></nav>
+            </aside>
+            <article id="reader">
+              <div id="paper-empty">
+                <h2>上传第一篇论文</h2>
+                <p>选择一份具有文字层的 PDF，大小不超过 50 MB。入库后即可检索，无需配置大模型。</p>
               </div>
-              <p class="eyebrow">READ. THINK. DISCOVER.</p>
-              <h2>让每一次研读，<br />都有据可循。</h2>
-              <p class="welcome-copy">
-                从一篇论文开始，把问题问深，把想法讲清。<br />你的论文、思考与汇报材料，都在这里。
-              </p>
-              <button class="button welcome-paper" id="choose-paper">
-                <svg><use href="#i-plus" /></svg><span>选择论文，开始对话</span>
-              </button>
-              <a class="example-link" href="/examples/presentation" target="_blank" rel="noopener">先看看 HTML 演示示例 ↗</a>
-              <div class="suggestions">
-                <button
-                  data-prompt="请根据论文证据，用中文分析研究问题、方法、实验结果和局限性，并给出来源。"
-                  data-mode="qa"
-                >
-                  <span class="suggestion-icon">01</span
-                  ><strong>读懂一篇论文</strong
-                  ><span>研究问题、方法与关键发现</span
-                  ><svg><use href="#i-chevron" /></svg>
-                </button>
-                <button
-                  data-prompt="请对比论文提出的方法与基线方法，解释关键改进，并给出论文证据。"
-                  data-mode="qa"
-                >
-                  <span class="suggestion-icon">02</span
-                  ><strong>深入研究方法</strong
-                  ><span>理解思路，核对实验依据</span
-                  ><svg><use href="#i-chevron" /></svg>
-                </button>
-                <button
-                  data-prompt="请根据论文证据制作一份15分钟组会 HTML 演示，包含方法图解、实验分析、引用和讲者备注。完成后检查页面和交互。"
-                  data-mode="agent"
-                >
-                  <span class="suggestion-icon">03</span
-                  ><strong>准备组会汇报</strong
-                  ><span>从论文证据到逐页汇报材料</span
-                  ><svg><use href="#i-chevron" /></svg>
-                </button>
-              </div>
-            </div>
-            <div
-              class="messages"
-              id="messages"
-              aria-live="polite"
-              aria-relevant="additions"
-            ></div>
-            <div class="view-error" id="view-error" role="alert" hidden></div>
-          </div>
-          <form class="composer-wrap" id="composer-form">
-            <div class="composer">
-              <button type="button" class="paper-chip" id="selected-paper">
-                <svg><use href="#i-file" /></svg><span>先选择一篇论文</span
-                ><svg><use href="#i-chevron" /></svg>
-              </button>
-              <label class="sr-only" for="question">输入问题或研究任务</label>
-              <textarea
-                id="question"
-                rows="3"
-                maxlength="8000"
-                placeholder="向论文提问，或继续刚才的思考…"
-              ></textarea>
-              <div class="composer-bottom">
-                <div class="mode-switch" role="group" aria-label="工作模式">
-                  <button
-                    type="button"
-                    data-compose-mode="qa"
-                    aria-pressed="true"
-                  >
-                    论文问答</button
-                  ><button
-                    type="button"
-                    data-compose-mode="agent"
-                    aria-pressed="false"
-                  >
-                    研究助手 <span>✦</span>
-                  </button>
+              <div id="paper-current" hidden>
+                <h2 id="paper-title"></h2>
+                <div id="paper-details"></div>
+                <div id="paper-ready" hidden>
+                  <button type="button" id="open-chat" class="secondary">打开对话 →</button>
+                  <form id="paper-query" method="post" role="search">
+                    <input name="query" aria-label="检索词" autocomplete="off" required maxlength="2000" placeholder="输入论文中的关键词或短语">
+                    <button type="submit" class="primary">搜索证据</button>
+                  </form>
+                  <div id="paper-results" aria-live="polite"></div>
+                  <details id="paper-structure">
+                    <summary>浏览原文</summary>
+                    <div id="section-list"></div>
+                  </details>
                 </div>
-                <span class="input-count" id="input-count"></span
-                ><button
-                  class="send-button"
-                  id="send-button"
-                  type="submit"
-                  aria-label="发送问题"
-                >
-                  <svg><use href="#i-arrow" /></svg>
-                </button>
+                <button id="reindex" type="button" class="quiet">重新入库</button>
+                <button id="delete-paper" type="button" class="quiet trash-link">删除论文</button>
               </div>
+            </article>
+          </div>
+          <dialog id="paper-text" aria-labelledby="source-title">
+            <div class="source-bar">
+              <h2 id="source-title"></h2>
+              <button id="source-close" type="button" class="quiet">关闭</button>
             </div>
-            <div class="composer-caption">
-              <span id="mode-hint">基于论文证据回答，支持连续追问</span
-              ><span class="keyboard-hint"
-                >Enter 发送 · Shift + Enter 换行</span
-              >
+            <pre id="source-body"></pre>
+            <button id="source-more" type="button" class="secondary" hidden>继续阅读</button>
+          </dialog>
+        </section>
+        <section id="chat" hidden>
+          <header class="chat-top">
+            <div class="model-tools">
+              <div class="model-select"><svg class="icon i-model" aria-hidden="true"><use href="#model"/></svg><select id="chat-model" aria-label="本段对话的模型" hidden></select><svg class="icon i-down" aria-hidden="true"><use href="#down"/></svg></div>
+              <button id="chat-settings" type="button" class="quiet"><svg class="icon i-model" aria-hidden="true"><use href="#model"/></svg>选择模型<svg class="icon i-down" aria-hidden="true"><use href="#down"/></svg></button>
+              <button id="chat-switch" type="button" class="quiet" hidden>更换模型</button>
+            </div>
+            <div class="chat-topic">
+              <h2 id="chat-title"></h2>
+              <button id="chat-rename" type="button" class="icon-button" aria-label="重命名" title="重命名" hidden><svg class="icon i-pencil" aria-hidden="true"><use href="#pencil"/></svg></button>
+              <button id="delete-chat" type="button" class="icon-button" aria-label="删除对话" title="删除对话" hidden><svg class="icon i-trashcan" aria-hidden="true"><use href="#trashcan"/></svg></button>
+            </div>
+            <div class="top-actions">
+              <button type="button" class="quiet" id="quick-upload"><svg class="icon i-upload" aria-hidden="true"><use href="#upload"/></svg>上传 PDF</button>
+              <button type="button" class="icon-button" id="show-details" title="执行进度与证据" aria-label="执行进度与证据" aria-controls="run-details" hidden><svg class="icon i-panel" aria-hidden="true"><use href="#panel"/></svg></button>
+            </div>
+          </header>
+          <div class="chat-layout">
+            <section class="chat-center">
+              <div id="chat-context" hidden>
+                <button id="chat-library" class="quiet" type="button" title="查看论文库"><svg class="icon i-doc" aria-hidden="true"><use href="#doc"/></svg><span id="chat-paper"></span></button>
+                <button id="import-files" type="button" class="quiet" hidden>从其他对话选取成果</button>
+              </div>
+              <div id="deleted-source" hidden>
+                <span id="deleted-source-label"></span>
+                <button id="restore-source" class="quiet" type="button">去恢复论文</button>
+              </div>
+              <div id="transcript">
+                <button type="button" id="chat-earlier" class="quiet" hidden>加载更早的问答</button>
+                <div id="chat-messages"></div>
+              </div>
+              <div id="chat-bottom" hidden>
+                <div class="welcome">
+                  <div class="illustration" aria-hidden="true">
+                    <svg class="icon i-mark" aria-hidden="true"><use href="#mark"/></svg><svg class="icon i-spark" aria-hidden="true"><use href="#spark"/></svg><svg class="icon i-spark" aria-hidden="true"><use href="#spark"/></svg>
+                  </div>
+                  <h2>今天想研究什么？</h2>
+                </div>
+                <div class="composer">
+                  <form id="chat-form" method="post" hidden>
+                    <div id="chat-focus" role="status" hidden></div>
+                    <textarea id="chat-input" name="question" rows="2" maxlength="4000" required
+                      placeholder="输入问题，或上传论文开始研读…" aria-label="论文问题"></textarea>
+                  </form>
+                  <div class="compose-tools">
+                    <button id="attach-pdf" type="button" class="icon-button" aria-label="上传 PDF 到论文库" title="上传 PDF 到论文库"><svg class="icon i-clip" aria-hidden="true"><use href="#clip"/></svg></button>
+                    <button id="scope-open" type="button" hidden><svg class="icon i-stack" aria-hidden="true"><use href="#stack"/></svg><span id="scope-label">选择论文</span><svg class="icon i-down" aria-hidden="true"><use href="#down"/></svg></button>
+                    <button class="primary" id="chat-send" form="chat-form" aria-label="发送" title="发送 (Enter)"><svg class="icon i-arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+                  </div>
+                </div>
+                <button type="button" id="chat-resend" class="secondary" hidden>确认上次提交</button>
+                <p id="chat-policy"></p>
+                <div class="suggestions" aria-label="常用提问">
+                  <button type="button" data-starter="summary"><svg class="icon i-doc" aria-hidden="true"><use href="#doc"/></svg>总结论文</button>
+                  <button type="button" data-starter="explain"><svg class="icon i-bulb" aria-hidden="true"><use href="#bulb"/></svg>解释概念</button>
+                  <button type="button" data-starter="compare"><svg class="icon i-compare" aria-hidden="true"><use href="#compare"/></svg>对比论文</button>
+                  <button type="button" data-starter="report"><svg class="icon i-slide" aria-hidden="true"><use href="#slide"/></svg>准备组会</button>
+                </div>
+              </div>
+              <div class="disclaimer">AI 生成的内容可能有误，请核对论文原文</div>
+            </section>
+            <aside id="run-details" class="chat-right" aria-label="本轮详情">
+              <div class="chat-bar"><h2>对话详情</h2><button class="icon-button" id="hide-details" type="button" aria-label="收起详情"><svg class="icon i-close" aria-hidden="true"><use href="#close"/></svg></button></div>
+              <h3 id="chat-progress-title">执行进度</h3>
+              <p id="chat-status" role="status"></p>
+              <section id="chat-plan" aria-label="执行计划" hidden></section>
+              <details id="chat-tools" hidden>
+                <summary></summary>
+                <ol></ol>
+              </details>
+              <details id="chat-log">
+                <summary>详细过程</summary>
+                <ol id="chat-progress"></ol>
+              </details>
+              <button id="chat-refresh" class="quiet" type="button" hidden>刷新进度</button>
+              <button id="chat-all-files" type="button" class="secondary" hidden>本段对话的成果</button>
+              <div id="chat-files"></div>
+              <h3>本轮检索证据</h3>
+              <div id="chat-sources"></div>
+            </aside>
+          </div>
+              <dialog id="scope-dialog" aria-labelledby="scope-heading">
+                <h2 id="scope-heading">选择检索范围</h2>
+                <select id="scope-mode" aria-label="检索范围">
+                  <option value="auto">自动选择</option>
+                  <option value="selected">指定论文</option>
+                  <option value="library">全部论文</option>
+                </select>
+                <p id="scope-help" class="muted"></p>
+                <div id="scope-items"></div>
+                <p id="scope-error" role="alert"></p>
+                <div class="chat-bar">
+                  <button id="scope-close" class="quiet" type="button">取消</button>
+                  <button id="scope-save" class="primary" type="button">保存到本对话</button>
+                </div>
+              </dialog>
+          <dialog id="chat-reader" aria-labelledby="chat-source-title">
+            <div class="chat-bar">
+              <h2 id="chat-source-title"></h2>
+              <button type="button" id="chat-close" class="quiet">关闭</button>
+            </div>
+            <p id="chat-excerpt"></p>
+          </dialog>
+        </section>
+        <dialog id="storage-dialog" aria-labelledby="storage-title">
+          <div class="chat-bar">
+            <h2 id="storage-title">存储管理</h2>
+            <button type="button" class="quiet" id="storage-close">关闭</button>
+          </div>
+          <div id="storage-content"></div>
+          <p id="storage-message" role="status"></p>
+        </dialog>
+        <dialog id="trash-dialog" aria-labelledby="trash-title">
+          <header class="chat-bar">
+            <h2 id="trash-title">回收站</h2>
+            <button id="trash-close" type="button" class="quiet">关闭</button>
+          </header>
+          <div id="trash-content"></div>
+          <p id="trash-error" class="chat-error" role="alert"></p>
+          <footer id="trash-actions"></footer>
+        </dialog>
+        <dialog id="switch-dialog" aria-labelledby="switch-title">
+          <header class="chat-bar">
+            <h2 id="switch-title">更换模型</h2>
+            <button id="switch-close" type="button" class="quiet">关闭</button>
+          </header>
+          <div id="switch-content"></div>
+          <p id="switch-error" class="chat-error" role="alert"></p>
+          <footer id="switch-actions"></footer>
+        </dialog>
+        <dialog id="artifact-list" aria-labelledby="artifact-title">
+          <div class="chat-bar">
+            <h2 id="artifact-title">我的成果</h2>
+            <button class="quiet" type="button" id="artifact-close">关闭</button>
+          </div>
+          <section id="artifact-rows"></section>
+          <button class="quiet" type="button" id="artifact-more" hidden>查看更多</button>
+        </dialog>
+        <dialog id="deck-preview" aria-labelledby="deck-caption">
+          <div class="chat-bar">
+            <strong id="deck-caption">预览演示</strong>
+            <button type="button" class="quiet" id="deck-close">关闭预览</button>
+          </div>
+          <iframe id="deck-frame" title="离线演示预览" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+        </dialog>
+        <section id="models" hidden>
+          <div id="model-toolbar">
+            <button type="button" id="back-profile" class="quiet">← 返回对话</button>
+            <div class="tools">
+              <button type="button" id="reload-models" class="quiet">刷新</button>
+              <button type="button" id="add-model" class="primary">＋ 新增配置</button>
+            </div>
+          </div>
+          <div id="model-list"></div>
+          <form id="config-editor" method="post" autocomplete="off" hidden>
+            <h2 id="editor-title">新增配置</h2>
+            <div class="config-fields">
+              <label>配置名称<input name="config_name" maxlength="40" placeholder="例如 日常研读" required></label>
+              <label>模型名<input name="model_name" maxlength="256" placeholder="服务商提供的模型标识" required></label>
+            </div>
+            <label>接口基础地址（Base URL）
+              <input name="base_url" type="url" required maxlength="1024" spellcheck="false" placeholder="https://api.example.com/v1">
+              <small>使用公网 HTTPS 地址，无需填写 /chat/completions。更换地址需重新输入 Key。</small>
+            </label>
+            <div class="key-row"><span>API Key</span>
+              <span id="key-saved" hidden>已配置 <button type="button" id="replace-key" class="quiet">替换</button></span>
+            </div>
+            <input name="api_key" type="password" maxlength="4096" aria-label="API Key" autocomplete="off" spellcheck="false" placeholder="输入服务商提供的 API Key">
+            <small>加密保存在本机服务端，保存后无法查看原文。直接保存不调用模型。</small>
+            <div id="draft-result" aria-live="polite"></div>
+            <div class="editor-actions">
+              <button type="button" class="quiet" id="cancel-edit">取消</button>
+              <button type="button" class="secondary" id="draft-test">试用未保存的配置</button>
+              <button type="submit" class="primary">保存配置</button>
             </div>
           </form>
+          <dialog id="config-confirm" aria-labelledby="confirm-title">
+            <form method="dialog">
+              <h2 id="confirm-title"></h2>
+              <p id="confirm-message"></p>
+              <label id="successor" hidden>接替的默认配置<select id="replacement"></select></label>
+              <div class="editor-actions">
+                <button type="submit" class="quiet" value="cancel" formnovalidate autofocus>取消</button>
+                <button type="submit" class="primary" id="confirm-action" value="confirm"></button>
+              </div>
+            </form>
+          </dialog>
         </section>
-
-        <section
-          class="library-view"
-          id="library-view"
-          aria-label="论文库"
-          hidden
-        >
-          <div class="library-heading">
-            <div>
-              <p class="eyebrow">YOUR RESEARCH LIBRARY</p>
-              <h2>知识，从这里积累。</h2>
-              <p class="muted">选择已入库论文开始研读，或上传一篇新的 PDF。</p>
-            </div>
-            <button class="button primary" data-upload>
-              <svg><use href="#i-upload" /></svg>上传论文
-            </button>
-          </div>
-          <div class="library-toolbar">
-            <span class="muted small">最近入库的 20 篇论文</span
-            ><button class="text-button" id="refresh-papers">
-              <svg><use href="#i-refresh" /></svg>刷新论文库
-            </button>
-          </div>
-          <div id="library-papers" class="library-grid"></div>
-        </section>
-      </main>
-
-      <aside class="workspace" id="workspace" aria-label="论文与任务工作区">
-        <div class="workspace-top">
-          <span class="section-label">研究工作区</span
-          ><button
-            class="icon-button workspace-close"
-            id="close-workspace"
-            aria-label="关闭工作区"
-          >
-            <svg><use href="#i-close" /></svg>
-          </button>
-        </div>
-        <div class="workspace-tabs" role="tablist" aria-label="工作区内容">
-          <button
-            role="tab"
-            id="tab-paper"
-            data-tab="paper"
-            aria-selected="true"
-            aria-controls="panel-paper"
-          >
-            <svg><use href="#i-book" /></svg>论文
-          </button>
-          <button
-            role="tab"
-            id="tab-process"
-            data-tab="process"
-            aria-selected="false"
-            aria-controls="panel-process"
-          >
-            <svg><use href="#i-activity" /></svg>过程
-          </button>
-          <button
-            role="tab"
-            id="tab-files"
-            data-tab="files"
-            aria-selected="false"
-            aria-controls="panel-files"
-          >
-            <svg><use href="#i-file" /></svg>文件<span id="file-count"></span>
-          </button>
-        </div>
-        <section
-          class="workspace-panel"
-          id="panel-paper"
-          role="tabpanel"
-          aria-labelledby="tab-paper"
-        >
-          <div class="paper-select-heading">
-            <h2>当前论文</h2>
-            <button class="text-button" id="browse-papers">浏览论文库</button>
-          </div>
-          <label class="sr-only" for="paper-select">选择已入库论文</label
-          ><select id="paper-select">
-            <option value="">选择已入库论文</option>
-          </select>
-          <div id="paper-info" class="paper-info">
-            <div class="paper-placeholder">
-              <svg><use href="#i-file" /></svg>
-              <p>还没有关联论文</p>
-              <span>选择论文后，即可开始研读。</span>
-            </div>
-          </div>
-          <button class="upload-zone" data-upload>
-            <span class="upload-circle"
-              ><svg><use href="#i-upload" /></svg></span
-            ><strong>上传 PDF 论文</strong><span>解析后自动加入论文库</span>
-          </button>
-          <div
-            class="upload-status"
-            id="upload-status"
-            role="status"
-            hidden
-          ></div>
-          <div class="evidence-heading">
-            <h2>引用与证据</h2>
-            <span class="small muted" id="evidence-count"></span>
-          </div>
-          <div id="evidence-list">
-            <p class="empty-note">
-              回答中的引用会在这里展开，帮助你回到原文核对。
-            </p>
-          </div>
-        </section>
-        <section
-          class="workspace-panel"
-          id="panel-process"
-          role="tabpanel"
-          aria-labelledby="tab-process"
-          hidden
-        >
-          <div class="paper-select-heading">
-            <h2>执行过程</h2>
-            <button
-              class="icon-button"
-              id="refresh-run"
-              title="刷新任务"
-              aria-label="刷新任务"
-            >
-              <svg><use href="#i-refresh" /></svg>
-            </button>
-          </div>
-          <label class="sr-only" for="run-select">选择任务</label
-          ><select id="run-select">
-            <option value="">暂无任务</option>
-          </select>
-          <div class="run-summary" id="run-summary">
-            <p class="empty-note">
-              发送问题后，可以在这里查看检索、计算与生成文件的进度。
-            </p>
-          </div>
-          <div class="event-timeline" id="event-list"></div>
-        </section>
-        <section
-          class="workspace-panel"
-          id="panel-files"
-          role="tabpanel"
-          aria-labelledby="tab-files"
-          hidden
-        >
-          <div class="paper-select-heading">
-            <h2>会话文件</h2>
-            <span class="small muted">按生成轮次保留</span>
-          </div>
-          <div id="file-list">
-            <p class="empty-note">
-              生成的 HTML 演示、大纲、图表和数据文件会保留在这里。
-            </p>
-          </div>
-        </section>
-        <div class="workspace-footer">
-          <span class="status-dot"></span>把结论交给证据，把灵感留给你。
-        </div>
-      </aside>
-    </div>
-    <button class="scrim" id="scrim" aria-label="收起侧边栏" hidden></button>
-    <input type="file" id="pdf-file" accept=".pdf,application/pdf" hidden />
-    <div class="toast" id="toast" role="status" hidden></div>
-
-    <dialog id="identity-dialog">
-      <form id="identity-form">
-        <div class="dialog-heading">
-          <h2>恢复会话记录</h2>
-          <button
-            class="icon-button"
-            type="button"
-            data-close-dialog
-            aria-label="关闭"
-          >
-            <svg><use href="#i-close" /></svg>
-          </button>
-        </div>
-        <p class="muted">
-          这个标识用来找到你的历史会话，并保存在当前浏览器。要查看手工测试的记录，可填写测试时的用户标识。
-        </p>
-        <label class="field-label" for="identity-input">会话记录标识</label
-        ><input
-          id="identity-input"
-          required
-          maxlength="128"
-          placeholder="例如 manual-user-001"
-          autocomplete="off"
-        />
-        <p class="small muted">请记下这个标识，换浏览器后可以用它恢复记录。</p>
-        <div class="dialog-actions">
-          <button type="button" class="button" data-close-dialog>取消</button
-          ><button class="button primary" type="submit">读取会话</button>
-        </div>
-      </form>
-    </dialog>
-    <dialog id="rename-dialog">
-      <form id="rename-form">
-        <div class="dialog-heading">
-          <h2>重命名会话</h2>
-          <button
-            class="icon-button"
-            type="button"
-            data-close-dialog
-            aria-label="关闭"
-          >
-            <svg><use href="#i-close" /></svg>
-          </button>
-        </div>
-        <label class="field-label" for="rename-input">会话名称</label
-        ><input id="rename-input" required maxlength="80" />
-        <div class="dialog-actions">
-          <button type="button" class="button" data-close-dialog>取消</button
-          ><button class="button primary" type="submit">保存名称</button>
-        </div>
-      </form>
-    </dialog>
-    <dialog class="preview-dialog" id="preview-dialog">
-      <div class="dialog-heading">
-        <h2 id="preview-title">文件预览</h2>
-        <button
-          class="icon-button"
-          type="button"
-          data-close-dialog
-          aria-label="关闭预览"
-        >
-          <svg><use href="#i-close" /></svg>
-        </button>
+        <button id="retry" class="primary" hidden>重新检查登录状态</button>
+        <p id="notice" role="status" aria-live="polite"></p>
+        <noscript>请启用 JavaScript 以管理账号。</noscript>
       </div>
-      <div class="preview-content markdown" id="preview-content"></div>
-    </dialog>
-    <noscript
-      >此工作台需要启用 JavaScript。你也可以访问 /docs 使用接口。</noscript
-    >
-  </body>
+    </section>
+  </main>
+</body>
 </html>

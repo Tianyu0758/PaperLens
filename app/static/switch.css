@@ -1,0 +1,31 @@
+/* 切换窗口把目标服务商、授权版本和摘要分开呈现，较窄的屏幕上允许控件换行。 */
+#switch-dialog { width: min(94vw, 670px); max-height: 88vh; padding: 0 26px 16px; color: inherit;
+  border: 1px solid var(--line); border-radius: 16px; line-height: 1.6; overflow-wrap: anywhere; font-size: 16px; }
+#switch-dialog::backdrop { background: #1b253852; }
+#switch-dialog h2 { font-size: 21px; margin: 16px 0; }
+#switch-dialog header { border-bottom: 1px solid var(--line); }
+#switch-dialog p { margin: 12px 0; }
+#switch-dialog p:empty { display: none; }
+#switch-target { width: 100%; border: 1px solid #dce0e8; border-radius: 9px; color: inherit;
+  font: inherit; padding: 9px; background: white; margin-top: 7px; }
+#switch-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px;
+  padding-top: 15px; border-top: 1px solid var(--line); margin-top: 15px; }
+#switch-actions button { margin: 0; width: auto; padding: 9px 14px; font-size: 16px; }
+.switch-note, .switch-route { color: var(--active); }
+.switch-route { font-weight: 600; }
+.switch-summary, .switch-files { border: 1px solid var(--line); border-radius: 10px; max-height: 32vh; overflow-y: auto; }
+.switch-summary { white-space: pre-wrap; padding: 14px 16px; background: var(--subtle); }
+.switch-caution { color: #95531c; white-space: pre-wrap; }
+.switch-files label { display: flex; gap: 10px; padding: 9px 12px; align-items: center; margin: 0; cursor: pointer; }
+.switch-files label + label { border-top: 1px solid var(--line); }
+.switch-files label:hover, .switch-files label:has(input:checked) { background: var(--tint); }
+.switch-files input { accent-color: var(--accent); width: 18px; height: 18px; flex-shrink: 0; }
+.switch-files small { padding-left: 0; color: var(--muted); }
+.switch-marker { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 12px;
+  margin: 12px 0; border-block: 1px solid var(--line); font-size: 14px; color: #535c6b; }
+.switch-marker button { flex-shrink: 0; }
+@media (max-width: 560px) {
+  #switch-dialog { padding-inline: 15px; }
+  #switch-actions { gap: 5px; }
+  #switch-actions button { padding: 8px 9px; }
+}

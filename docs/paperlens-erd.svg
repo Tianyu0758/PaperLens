@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1650" viewBox="0 0 2000 1650" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">PaperLens 2.0 数据库 ER 图 · 第一阶段设计稿</title>
+<desc id="desc">用户拥有登录记录、模型配置、学术对话、生成文件、删除批次和论文。每个删除批次含一条或多条回收项。对话下有模型切换和任务，任务下有消息、事件与可保留的文件。论文下有入库批次和切片。Agent 和 RAG 分库存放。箭头从父表指向关联记录。详细约束见配套的 03 号文档。</desc>
+<defs>
+<style>
+text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#142F3D}
+.h1{font-size:50px;font-weight:700;letter-spacing:-1.25px}
+.sub{font-size:23px;fill:#496272}
+.label{font-size:24px;font-weight:700}
+.tname,.field,.tag{font-family:Consolas,"SFMono-Regular","Liberation Mono",monospace}
+.tname{font-size:24px;font-weight:700}
+.alias{font-size:22px;font-weight:700;text-anchor:end}
+.field{font-size:22px;fill:#243D50}
+.tag{font-size:18px;font-weight:700}
+.note{font-size:22px;fill:#354E60}
+.muted{font-size:20px;fill:#526B79}
+.fk,.db,.ref{stroke-width:3.3;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.fk{stroke:#147466} .db{stroke:#AD601C;stroke-dasharray:11 8} .ref{stroke:#666B8F;stroke-dasharray:2 8}
+</style>
+<marker id="arrow-fk" viewBox="0 0 16 16" refX="14" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path fill="#147466" d="M0 0 L16 8 L0 16 L4 8 Z"/></marker>
+<marker id="arrow-db" viewBox="0 0 16 16" refX="14" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path fill="#AD601C" d="M0 0 L16 8 L0 16 L4 8 Z"/></marker>
+<marker id="arrow-ref" viewBox="0 0 16 16" refX="14" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path fill="#666B8F" d="M0 0 L16 8 L0 16 L4 8 Z"/></marker>
+</defs>
+<rect width="2000" height="1650" fill="#FFFFFF"/>
+<text x="46" y="77" class="h1" >PaperLens 2.0　数据库 ER 图</text>
+<text x="49" y="126" class="sub" >第一阶段设计稿　 /　 v0.13　 /　 2026.12.15</text>
+<path d="M891 63 h70" class="fk" marker-end="url(#arrow-fk)"/>
+<text x="979" y="71" class="note" >库内外键</text>
+<path d="M1153 63 h70" class="db" marker-end="url(#arrow-db)"/>
+<text x="1241" y="71" class="note" >跨库校验</text>
+<path d="M1410 63 h70" class="ref" marker-end="url(#arrow-ref)"/>
+<text x="1498" y="71" class="note" >逻辑引用</text>
+<text x="1948" y="71" class="label" text-anchor="end">箭头指向多端</text>
+<text x="894" y="124" class="sub" >PK  主键　　 FK  外键　　 UQ  唯一约束　　 REF  应用校验　　 ?  可空</text>
+<rect x="39" y="161" width="1436" height="1430" rx="24" fill="#F1F7F8" stroke="#D1E2E6" stroke-width="2"/>
+<rect x="1498" y="161" width="463" height="1430" rx="24" fill="#FEF7EB" stroke="#EDDBC2" stroke-width="2"/>
+<text x="72" y="216" class="label" style="fill:#115A54">Agent 库　·　账号、对话与成果</text>
+<text x="1442" y="216" class="sub" text-anchor="end">SQLite　/　11 张表</text>
+<text x="1530" y="216" class="label" style="fill:#7E4215">RAG 库　·　论文</text>
+<text x="1928" y="216" class="sub" text-anchor="end">SQLite　/　3 张表</text>
+<!-- 父表指向引用它的记录。配置快照、活动批次和多类型回收项详见配套关系表。 -->
+<g data-from="users" data-to="auth_sessions"><title>账号可在多个设备登录</title><path d="M558 398 H473" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="users" data-to="deletion_batches"><title>每次移入确认归属一个用户</title><path d="M956 398 H1041" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="users" data-to="user_model_configs"><title>一个账号可有多套配置</title><path d="M625 530 V554 Q625 565 614 565 H282 Q271 565 271 576 V617" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="users" data-to="sessions"><title>对话归用户所有</title><path d="M742 530 V617" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="users" data-to="artifacts"><title>文件独立归用户所有</title><path d="M956 478 H984 Q996 478 996 490 V891 Q996 903 1008 903 H1231 Q1243 903 1243 915 V961" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="users" data-to="papers"><title>RAG 按账号隔离论文</title><path d="M757 276 V258 Q757 247 768 247 H1718 Q1729 247 1729 258 V273" class="db" marker-end="url(#arrow-db)"/></g>
+<g data-from="deletion_batches" data-to="trash_items"><title>每批至少一项，批次与账号成对校验</title><path d="M1243 530 V617" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="papers" data-to="sessions"><title>来源论文，可空</title><path d="M1595 530 V549 Q1595 561 1583 561 H1255 C1255 543 1231 543 1231 561 H1008 C1008 543 984 543 984 561 H841 Q829 561 829 573 V617" class="db" marker-end="url(#arrow-db)"/></g>
+<g data-from="papers" data-to="artifacts"><title>独立记录来源论文，可空</title><path d="M1716 530 V579 Q1716 591 1704 591 H1499 Q1487 591 1487 603 V1073 Q1487 1085 1475 1085 H1445" class="db" marker-end="url(#arrow-db)"/></g>
+<g data-from="papers" data-to="ingestions"><title>论文可重复入库</title><path d="M1834 530 V617" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="ingestions" data-to="chunks"><title>按论文和批次成对校验</title><path d="M1729 874 V961" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="sessions" data-to="artifacts"><title>来源对话，可空</title><path d="M876 874 V922 Q876 934 888 934 H1088 Q1100 934 1100 946 V961" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="user_model_configs" data-to="sessions"><title>当前配置绑定</title><path d="M470 737 H555" class="ref" marker-end="url(#arrow-ref)"/></g>
+<g data-from="user_model_configs" data-to="model_switches"><title>原配置与目标配置的历史标识</title><path d="M178 874 V961" class="ref" marker-end="url(#arrow-ref)"/></g>
+<g data-from="sessions" data-to="model_switches"><title>切换记录属于一段对话</title><path d="M626 874 V908 Q626 919 615 919 H360 Q349 919 349 930 V961" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="sessions" data-to="runs"><title>同一段对话可发起多个任务</title><path d="M757 874 V961" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="runs" data-to="messages"><title>任务与对话成对匹配</title><path d="M876 1218 V1251 Q876 1263 888 1263 H1231 Q1243 1263 1243 1275 V1305" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="runs" data-to="run_events"><title>任务事件按序号回放</title><path d="M757 1218 V1305" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="runs" data-to="artifacts"><title>来源任务，可空</title><path d="M956 1085 H1041" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-from="runs" data-to="runs"><title>重试指向上一个任务，只允许同对话同阶段</title><path d="M558 1064 H522 Q512 1064 512 1074 V1140 Q512 1150 522 1150 H555" class="fk" marker-end="url(#arrow-fk)"/></g>
+<g data-entity="auth_sessions" transform="translate(72 276)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#DAF2E9"/>
+<text x="18" y="39" class="tname" style="fill:#116052">auth_sessions</text>
+<text x="379" y="39" class="alias" style="fill:#116052">登录记录</text>
+<text x="20" y="96" class="tag" style="fill:#116052">PK</text>
+<text x="74" y="96" class="field" >auth_session_id</text>
+<text x="20" y="131" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="131" class="field" >user_id</text>
+<text x="20" y="166" class="tag" style="fill:#615882">UQ</text>
+<text x="74" y="166" class="field" >token_hash</text>
+<text x="74" y="201" class="field" >expires_at, revoked_at?</text>
+<text x="74" y="236" class="field" >remember_token_hash?</text>
+</g>
+<g data-entity="users" transform="translate(558 276)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#DAF2E9"/>
+<text x="18" y="39" class="tname" style="fill:#116052">users</text>
+<text x="379" y="39" class="alias" style="fill:#116052">用户</text>
+<text x="20" y="96" class="tag" style="fill:#116052">PK</text>
+<text x="74" y="96" class="field" >user_id</text>
+<text x="20" y="131" class="tag" style="fill:#615882">UQ</text>
+<text x="74" y="131" class="field" >username_key</text>
+<text x="74" y="166" class="field" >username, display_name</text>
+<text x="74" y="201" class="field" >password_hash</text>
+<text x="74" y="236" class="field" >role, status</text>
+</g>
+<g data-entity="deletion_batches" transform="translate(1044 276)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#F0E4F5"/>
+<text x="18" y="39" class="tname" style="fill:#734B86">deletion_batches</text>
+<text x="379" y="39" class="alias" style="fill:#734B86">删除批次</text>
+<text x="20" y="96" class="tag" style="fill:#734B86">PK</text>
+<text x="74" y="96" class="field" >deletion_id</text>
+<text x="20" y="131" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="131" class="field" >user_id</text>
+<text x="20" y="166" class="tag" style="fill:#615882">UQ</text>
+<text x="74" y="166" class="field" >user_id, request_id</text>
+<text x="74" y="201" class="field" >selected_json</text>
+<text x="74" y="236" class="field" >retained_json, status</text>
+</g>
+<g data-entity="papers" transform="translate(1530 276)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#FCE7CF"/>
+<text x="18" y="39" class="tname" style="fill:#894814">papers</text>
+<text x="379" y="39" class="alias" style="fill:#894814">论文</text>
+<text x="20" y="96" class="tag" style="fill:#894814">PK</text>
+<text x="74" y="96" class="field" >paper_id</text>
+<text x="20" y="131" class="tag" style="fill:#835221">REF</text>
+<text x="74" y="131" class="field" >user_id</text>
+<text x="20" y="166" class="tag" style="fill:#615882">UQ</text>
+<text x="74" y="166" class="field" >user_id, file_sha256</text>
+<text x="20" y="201" class="tag" style="fill:#835221">REF</text>
+<text x="74" y="201" class="field" >active_ingestion_id?</text>
+<text x="74" y="236" class="field" >title?, status</text>
+</g>
+<g data-entity="user_model_configs" transform="translate(72 620)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#DAF2E9"/>
+<text x="18" y="39" class="tname" style="fill:#116052">user_model_configs</text>
+<text x="379" y="39" class="alias" style="fill:#116052">模型配置</text>
+<text x="20" y="96" class="tag" style="fill:#116052">PK</text>
+<text x="74" y="96" class="field" >config_id</text>
+<text x="20" y="131" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="131" class="field" >user_id</text>
+<text x="20" y="166" class="tag" style="fill:#615882">UQ</text>
+<text x="74" y="166" class="field" >user_id, config_name</text>
+<text x="74" y="201" class="field" >model_name, revision</text>
+<text x="74" y="236" class="field" >api_key_ciphertext</text>
+</g>
+<g data-entity="sessions" transform="translate(558 620)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#E4EDFF"/>
+<text x="18" y="39" class="tname" style="fill:#304F9D">sessions</text>
+<text x="379" y="39" class="alias" style="fill:#304F9D">论文对话</text>
+<text x="20" y="96" class="tag" style="fill:#304F9D">PK</text>
+<text x="74" y="96" class="field" >session_id</text>
+<text x="20" y="131" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="131" class="field" >user_id</text>
+<text x="20" y="166" class="tag" style="fill:#835221">REF</text>
+<text x="74" y="166" class="field" >paper_id?</text>
+<text x="20" y="201" class="tag" style="fill:#835221">REF</text>
+<text x="74" y="201" class="field" >model_config_id?</text>
+<text x="74" y="236" class="field" >context_epoch</text>
+</g>
+<g data-entity="trash_items" transform="translate(1044 620)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#F0E4F5"/>
+<text x="18" y="39" class="tname" style="fill:#734B86">trash_items</text>
+<text x="379" y="39" class="alias" style="fill:#734B86">回收项</text>
+<text x="20" y="96" class="tag" style="fill:#734B86">PK</text>
+<text x="74" y="96" class="field" >trash_id</text>
+<text x="20" y="131" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="131" class="field" >deletion_id, user_id</text>
+<text x="20" y="166" class="tag" style="fill:#835221">REF</text>
+<text x="74" y="166" class="field" >resource_type, resource_id</text>
+<text x="74" y="201" class="field" >trashed_at?, purge_after?</text>
+<text x="74" y="236" class="field" >status, updated_at</text>
+</g>
+<g data-entity="ingestions" transform="translate(1530 620)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#FCE7CF"/>
+<text x="18" y="39" class="tname" style="fill:#894814">ingestions</text>
+<text x="379" y="39" class="alias" style="fill:#894814">入库批次</text>
+<text x="20" y="96" class="tag" style="fill:#894814">PK</text>
+<text x="74" y="96" class="field" >ingestion_id</text>
+<text x="20" y="131" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="131" class="field" >paper_id</text>
+<text x="74" y="166" class="field" >status, chunk_count</text>
+<text x="74" y="201" class="field" >started_at, finished_at?</text>
+<text x="74" y="236" class="field" >error_message?</text>
+</g>
+<g data-entity="model_switches" transform="translate(72 964)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#DAF2E9"/>
+<text x="18" y="39" class="tname" style="fill:#116052">model_switches</text>
+<text x="379" y="39" class="alias" style="fill:#116052">模型切换</text>
+<text x="20" y="96" class="tag" style="fill:#116052">PK</text>
+<text x="74" y="96" class="field" >switch_id</text>
+<text x="20" y="131" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="131" class="field" >session_id</text>
+<text x="20" y="166" class="tag" style="fill:#615882">UQ</text>
+<text x="74" y="166" class="field" >session_id, request_id</text>
+<text x="20" y="201" class="tag" style="fill:#835221">REF</text>
+<text x="74" y="201" class="field" >source_config_id</text>
+<text x="20" y="236" class="tag" style="fill:#835221">REF</text>
+<text x="74" y="236" class="field" >target_config_id</text>
+</g>
+<g data-entity="runs" transform="translate(558 964)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#E4EDFF"/>
+<text x="18" y="39" class="tname" style="fill:#304F9D">runs</text>
+<text x="379" y="39" class="alias" style="fill:#304F9D">任务</text>
+<text x="20" y="96" class="tag" style="fill:#304F9D">PK</text>
+<text x="74" y="96" class="field" >run_id</text>
+<text x="20" y="131" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="131" class="field" >session_id</text>
+<text x="20" y="166" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="166" class="field" >retry_of?</text>
+<text x="20" y="201" class="tag" style="fill:#615882">UQ</text>
+<text x="74" y="201" class="field" >session_id, request_id</text>
+<text x="74" y="236" class="field" >turn_index, context_epoch</text>
+</g>
+<g data-entity="artifacts" transform="translate(1044 964)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#F0E4F5"/>
+<text x="18" y="39" class="tname" style="fill:#734B86">artifacts</text>
+<text x="379" y="39" class="alias" style="fill:#734B86">生成文件</text>
+<text x="20" y="96" class="tag" style="fill:#734B86">PK</text>
+<text x="74" y="96" class="field" >artifact_id</text>
+<text x="20" y="131" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="131" class="field" >user_id</text>
+<text x="20" y="166" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="166" class="field" >session_id?, run_id?</text>
+<text x="20" y="201" class="tag" style="fill:#835221">REF</text>
+<text x="74" y="201" class="field" >paper_id?</text>
+<text x="74" y="236" class="field" >relative_path, revision</text>
+</g>
+<g data-entity="chunks" transform="translate(1530 964)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#FCE7CF"/>
+<text x="18" y="39" class="tname" style="fill:#894814">chunks</text>
+<text x="379" y="39" class="alias" style="fill:#894814">正文切片</text>
+<text x="20" y="96" class="tag" style="fill:#894814">PK</text>
+<text x="74" y="96" class="field" >chunk_id</text>
+<text x="20" y="131" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="131" class="field" >paper_id, ingestion_id</text>
+<text x="74" y="166" class="field" >chunk_index, page_number?</text>
+<text x="74" y="201" class="field" >section_path?</text>
+<text x="74" y="236" class="field" >text</text>
+</g>
+<g data-entity="run_events" transform="translate(558 1308)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#E4EDFF"/>
+<text x="18" y="39" class="tname" style="fill:#304F9D">run_events</text>
+<text x="379" y="39" class="alias" style="fill:#304F9D">任务事件</text>
+<text x="20" y="96" class="tag" style="fill:#304F9D">PK</text>
+<text x="74" y="96" class="field" >run_id, seq</text>
+<text x="20" y="131" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="131" class="field" >run_id</text>
+<text x="74" y="166" class="field" >event_type</text>
+<text x="74" y="201" class="field" >payload_json</text>
+<text x="74" y="236" class="field" >created_at</text>
+</g>
+<g data-entity="messages" transform="translate(1044 1308)">
+<rect class="box" width="398" height="254" rx="13" fill="#FFFFFF" stroke="#B6C8D0" stroke-width="1.8"/>
+<path d="M1 60 V13 Q1 1 13 1 H385 Q397 1 397 13 V60 Z" fill="#E4EDFF"/>
+<text x="18" y="39" class="tname" style="fill:#304F9D">messages</text>
+<text x="379" y="39" class="alias" style="fill:#304F9D">对话消息</text>
+<text x="20" y="96" class="tag" style="fill:#304F9D">PK</text>
+<text x="74" y="96" class="field" >message_id</text>
+<text x="20" y="131" class="tag" style="fill:#147466">FK</text>
+<text x="74" y="131" class="field" >run_id, session_id</text>
+<text x="20" y="166" class="tag" style="fill:#615882">UQ</text>
+<text x="74" y="166" class="field" >run_id, sequence_index</text>
+<text x="74" y="201" class="field" >role, scope, visible</text>
+<text x="74" y="236" class="field" >message_json</text>
+</g>
+<g transform="translate(72 1308)" data-note="0"><path d="M0 0 H398" stroke="#734B86" stroke-width="3"/>
+<text x="2" y="53" class="label" style="fill:#734B86">批次和回收项有什么区别</text>
+<text x="2" y="109" class="note" >批次保存当时的移入与保留清单。</text>
+<text x="2" y="151" class="note" >回收项记录各自的状态和期限。</text>
+<text x="2" y="193" class="note" >单独恢复不会改写原批次。</text>
+</g>
+<g transform="translate(1530 1308)" data-note="3"><path d="M0 0 H398" stroke="#894814" stroke-width="3"/>
+<text x="2" y="53" class="label" style="fill:#894814">同一份 PDF 如何隔离</text>
+<text x="2" y="109" class="note" >同一账号内按文件哈希去重。</text>
+<text x="2" y="151" class="note" >检索时限定账号、论文和当前</text>
+<text x="2" y="193" class="note" >有效批次，排除回收站内容。</text>
+</g>
+<text x="47" y="1631" class="muted" >每个删除批次至少包含一条回收项。其他箭头均表示一条记录可关联零至多条明细。文件归用户所有，可独立保留。</text>
+<text x="1954" y="1631" class="muted" text-anchor="end">PAPERLENS    /    03</text>
+</svg>

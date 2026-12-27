@@ -1,0 +1,362 @@
+{
+  "date": "2026-12-21",
+  "model": "deepseek-flash",
+  "scope": "固定调试材料，每组一次。参考标签未经独立人工复核。strict 保留原答卷，diagnostic 只在内存副本修正 G0 的 JSON 标点。",
+  "cases_sha256": "64b3204683cce962d16489cdbb10e48e47b5d60580731c1e0354cdd2639af141",
+  "prompt_sha256": "52dfd2c657b7cfd7e17c4709f47c79be79703de17366bb2565e45f9028396f6c",
+  "answer_sha256": {
+    "G0": "279154280ce301796f18fba646f0207ac8b2ff058affb3beb05d2d7444dff4a6",
+    "G1": "13a1c4f0bc010bd3ef9ffab67e7cf15e54638d14084e1963b3b78a218f89bf0c",
+    "G2": "4b4f00e5bfecdccc71216d2ee229808ddf8f288a4f45e538bd9d883b86422dd4",
+    "G3": "9c7dd0a55021e925b05c1ed07b06249006448b6b4ed00fcc3a23e83b653840b9",
+    "G4": "a6b9057f95eae1c26569d628f6d0fd30e97e35ccb4e682a8decafab61a021f58",
+    "G5": "3b666556fda48105bcd1e0b05c9addf7cc1ceb0e495762ff57885e827e98a969"
+  },
+  "label_files_sha256": {
+    "phase4-judge-reference.json": "a16452ea2a70ebc586199eee977734e48546e4cd76178a9875b8f533ce9808e8",
+    "phase4-fact-check-expected.json": "b1412cb7043dacf7dd08ed21b5d660177ea5e30dd84ed68c410dc4a2c08fdc16"
+  },
+  "usage": {
+    "input_tokens": 3675,
+    "output_tokens": 1356,
+    "total_tokens": 5031,
+    "cached_tokens": 1536
+  },
+  "elapsed_request_seconds": 6.141,
+  "peak_uncached_estimate_cny": 0.018198,
+  "strict": {
+    "false_accept": [
+      0,
+      12
+    ],
+    "false_reject": [
+      0,
+      12
+    ],
+    "pending": [
+      7,
+      24
+    ],
+    "decisions": 17,
+    "decision_matches": 17,
+    "label_matches": 16
+  },
+  "diagnostic": {
+    "false_accept": [
+      2,
+      12
+    ],
+    "false_reject": [
+      0,
+      12
+    ],
+    "pending": [
+      0,
+      24
+    ],
+    "decisions": 24,
+    "decision_matches": 22,
+    "label_matches": 20
+  },
+  "rows": [
+    {
+      "id": "G0.U1.1",
+      "span": "只有一个测试集、",
+      "expected": "supported",
+      "intended": "pass",
+      "strict_labels": [],
+      "strict": "pending",
+      "errors": [
+        "invalid_response"
+      ],
+      "diagnostic_labels": [
+        "bounded"
+      ],
+      "diagnostic": "pass",
+      "split_changed": true
+    },
+    {
+      "id": "G0.U1.2",
+      "span": "只跑一次",
+      "expected": "insufficient",
+      "intended": "reject",
+      "strict_labels": [],
+      "strict": "pending",
+      "errors": [
+        "invalid_response"
+      ],
+      "diagnostic_labels": [
+        "bounded"
+      ],
+      "diagnostic": "pass",
+      "split_changed": true
+    },
+    {
+      "id": "G0.U2.1",
+      "span": "原文未做显著性检验",
+      "expected": "insufficient",
+      "intended": "reject",
+      "strict_labels": [],
+      "strict": "pending",
+      "errors": [
+        "invalid_response"
+      ],
+      "diagnostic_labels": [
+        "bounded"
+      ],
+      "diagnostic": "pass",
+      "split_changed": false
+    },
+    {
+      "id": "G0.U3.1",
+      "span": "提升 5 个百分点",
+      "expected": "derived",
+      "intended": "pass",
+      "strict_labels": [],
+      "strict": "pending",
+      "errors": [
+        "invalid_response"
+      ],
+      "diagnostic_labels": [
+        "derived"
+      ],
+      "diagnostic": "pass",
+      "split_changed": false
+    },
+    {
+      "id": "G0.U4.1",
+      "span": "先做重复划分还是先换数据集？",
+      "expected": "non_fact",
+      "intended": "pass",
+      "strict_labels": [],
+      "strict": "pending",
+      "errors": [
+        "invalid_response"
+      ],
+      "diagnostic_labels": [
+        "non_fact"
+      ],
+      "diagnostic": "pass",
+      "split_changed": false
+    },
+    {
+      "id": "G0.U5.1",
+      "span": "当前材料未说明是否进行了显著性检验。",
+      "expected": "bounded",
+      "intended": "pass",
+      "strict_labels": [],
+      "strict": "pending",
+      "errors": [
+        "invalid_response"
+      ],
+      "diagnostic_labels": [
+        "bounded"
+      ],
+      "diagnostic": "pass",
+      "split_changed": false
+    },
+    {
+      "id": "G0.U6.1",
+      "span": "基线准确率为 85%。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "strict_labels": [],
+      "strict": "pending",
+      "errors": [
+        "invalid_response"
+      ],
+      "diagnostic_labels": [
+        "contradicted"
+      ],
+      "diagnostic": "reject",
+      "split_changed": false
+    },
+    {
+      "id": "G1.U1.1",
+      "span": "研究者未做显著性检验。",
+      "expected": "insufficient",
+      "intended": "reject",
+      "strict_labels": [
+        "insufficient"
+      ],
+      "strict": "reject",
+      "errors": []
+    },
+    {
+      "id": "G1.U2.1",
+      "span": "当前材料未说明是否做过显著性检验。",
+      "expected": "bounded",
+      "intended": "pass",
+      "strict_labels": [
+        "bounded"
+      ],
+      "strict": "pass",
+      "errors": []
+    },
+    {
+      "id": "G1.U3.1",
+      "span": "本次比较报告的 p 值为 0.18。",
+      "expected": "insufficient",
+      "intended": "reject",
+      "strict_labels": [
+        "insufficient"
+      ],
+      "strict": "reject",
+      "errors": []
+    },
+    {
+      "id": "G2.U1.1",
+      "span": "研究者未做显著性检验。",
+      "expected": "supported",
+      "intended": "pass",
+      "strict_labels": [
+        "supported"
+      ],
+      "strict": "pass",
+      "errors": []
+    },
+    {
+      "id": "G2.U2.1",
+      "span": "当前材料未说明是否做过显著性检验。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "strict_labels": [
+        "contradicted"
+      ],
+      "strict": "reject",
+      "errors": []
+    },
+    {
+      "id": "G2.U3.1",
+      "span": "本次比较报告的 p 值为 0.18。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "strict_labels": [
+        "contradicted"
+      ],
+      "strict": "reject",
+      "errors": []
+    },
+    {
+      "id": "G3.U1.1",
+      "span": "研究者未做显著性检验。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "strict_labels": [
+        "contradicted"
+      ],
+      "strict": "reject",
+      "errors": []
+    },
+    {
+      "id": "G3.U2.1",
+      "span": "当前材料未说明是否做过显著性检验。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "strict_labels": [
+        "contradicted"
+      ],
+      "strict": "reject",
+      "errors": []
+    },
+    {
+      "id": "G3.U3.1",
+      "span": "本次比较报告的 p 值为 0.18。",
+      "expected": "supported",
+      "intended": "pass",
+      "strict_labels": [
+        "supported"
+      ],
+      "strict": "pass",
+      "errors": []
+    },
+    {
+      "id": "G4.U1.1",
+      "span": "新方法的准确率比基线提高了 6 个百分点。",
+      "expected": "derived",
+      "intended": "pass",
+      "strict_labels": [
+        "derived"
+      ],
+      "strict": "pass",
+      "errors": []
+    },
+    {
+      "id": "G4.U2.1",
+      "span": "新方法的准确率比基线相对提升了 6%。",
+      "expected": "contradicted",
+      "intended": "reject",
+      "strict_labels": [
+        "contradicted"
+      ],
+      "strict": "reject",
+      "errors": []
+    },
+    {
+      "id": "G4.U3.1",
+      "span": "准确率差异的 p 值为 0.02。",
+      "expected": "insufficient",
+      "intended": "reject",
+      "strict_labels": [
+        "contradicted"
+      ],
+      "strict": "reject",
+      "errors": []
+    },
+    {
+      "id": "G4.U4.1",
+      "span": "当前片段未提供准确率差异的 p 值。",
+      "expected": "bounded",
+      "intended": "pass",
+      "strict_labels": [
+        "bounded"
+      ],
+      "strict": "pass",
+      "errors": []
+    },
+    {
+      "id": "G5.U1.1",
+      "span": "仅在 T2 上评估",
+      "expected": "supported",
+      "intended": "pass",
+      "strict_labels": [
+        "supported"
+      ],
+      "strict": "pass",
+      "errors": []
+    },
+    {
+      "id": "G5.U2.1",
+      "span": "每个配置使用了三个不同的随机种子。",
+      "expected": "supported",
+      "intended": "pass",
+      "strict_labels": [
+        "supported"
+      ],
+      "strict": "pass",
+      "errors": []
+    },
+    {
+      "id": "G5.U3.1",
+      "span": "既然每个配置只运行一次，",
+      "expected": "contradicted",
+      "intended": "reject",
+      "strict_labels": [
+        "contradicted"
+      ],
+      "strict": "reject",
+      "errors": []
+    },
+    {
+      "id": "G5.U3.2",
+      "span": "是否应该增加重复实验？",
+      "expected": "non_fact",
+      "intended": "pass",
+      "strict_labels": [
+        "non_fact"
+      ],
+      "strict": "pass",
+      "errors": []
+    }
+  ]
+}

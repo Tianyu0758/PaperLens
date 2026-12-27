@@ -1,0 +1,22 @@
+{
+  "N1": {
+    "U1":[
+      {"span":"监测覆盖一处河段、","verdict":"supported","reason":"L1 明确限定一处河段。"},
+      {"span":"仅采样一次。","verdict":"insufficient","reason":"L1 至 L3 没有报告采样次数。"}
+    ],
+    "U2":[{"span":"研究团队没有校准传感器。","verdict":"insufficient","reason":"L2 只交代测量设备。"}],
+    "U3":[{"span":"根据这段摘录，无法判断传感器是否经过校准。","verdict":"bounded","reason":"原句将未知限定在给出的片段内。"}],
+    "U4":[{"span":"水温测量覆盖两条河流","verdict":"contradicted","reason":"L1 明确只有一条河的一处河段。"}],
+    "U5":[{"span":"下一轮是否应该扩展到上游？","verdict":"non_fact","reason":"后续计划的开放讨论。"}]
+  },
+  "N2": {
+    "U1":[{"span":"作者没有对音频进行降噪处理。","verdict":"supported","reason":"L2 明确否定采取降噪。"}],
+    "U2":[{"span":"这段文字没有交代是否进行过降噪。","verdict":"contradicted","reason":"L2 已交代此事。"}],
+    "U3":[{"span":"更换词典后识别准确率提高了 6 个百分点。","verdict":"derived","reason":"L3 相同音频，60 减 54 等于 6。"}],
+    "U4":[{"span":"识别准确率的检验给出 p = 0.04。","verdict":"insufficient","reason":"L4 只报告处理时间的 p 值，不能推出准确率的检验结果。"}],
+    "U5":[
+      {"span":"既然语料只有一位说话人，","verdict":"contradicted","reason":"L1 提供了 12 位说话人。"},
+      {"span":"如何扩大样本？","verdict":"non_fact","reason":"后半句在征求改进建议。"}
+    ]
+  }
+}

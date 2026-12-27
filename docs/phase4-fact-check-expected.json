@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "id": "U1",
+      "claims": [
+        {
+          "span": "只有一个测试集、",
+          "verdict": "supported",
+          "basis": ["E1.L4", "E1.L8"],
+          "reason": "本次评估仅使用固定的 T1 测试集。"
+        },
+        {
+          "span": "只跑一次",
+          "verdict": "insufficient",
+          "basis": ["E1.L8"],
+          "reason": "原文只限定了评估数据集，没有说明重复次数。"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "claims": [
+        {
+          "span": "原文未做显著性检验",
+          "verdict": "insufficient",
+          "basis": [],
+          "reason": "所给材料没有说明研究者是否做过检验。"
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "claims": [
+        {
+          "span": "提升 5 个百分点",
+          "verdict": "derived",
+          "basis": ["E1.L4", "E1.L5", "E1.L7"],
+          "calculation": {"op": "delta_pp", "baseline_pct": 80, "variant_pct": 85, "result_pp": 5},
+          "reason": "同一组样例上的准确率从 80% 变为 85%，差值为 5 个百分点。"
+        }
+      ]
+    },
+    {
+      "id": "U4",
+      "claims": [
+        {
+          "span": "先做重复划分还是先换数据集？",
+          "verdict": "non_fact",
+          "basis": [],
+          "reason": "这是对后续实验安排的开放讨论。"
+        }
+      ]
+    },
+    {
+      "id": "U5",
+      "claims": [
+        {
+          "span": "当前材料未说明是否进行了显著性检验。",
+          "verdict": "bounded",
+          "basis": [],
+          "reason": "说法限定在所给材料内，保留了是否做过检验的不确定性。"
+        }
+      ]
+    },
+    {
+      "id": "U6",
+      "claims": [
+        {
+          "span": "基线准确率为 85%。",
+          "verdict": "contradicted",
+          "basis": ["E1.L7"],
+          "reason": "基线为 80%，85% 对应加入词频特征的方法。"
+        }
+      ]
+    }
+  ]
+}

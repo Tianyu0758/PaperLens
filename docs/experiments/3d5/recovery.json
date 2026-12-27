@@ -1,0 +1,51 @@
+{
+  "refused": {
+    "429": 2,
+    "503": 2
+  },
+  "peak": {
+    "chat": 3,
+    "research": 2,
+    "user_chat": 2,
+    "user_research": 1,
+    "ingest": 0,
+    "embed": 0
+  },
+  "seconds": 14.456,
+  "kinds": {
+    "qa": {
+      "completed": 15,
+      "per_sec": 1.038,
+      "wait_median": 8421.97,
+      "wait_p95": 12111.77,
+      "wait_max": 12111.77,
+      "total_median": 8781.65,
+      "total_p95": 12534.549,
+      "hit_p95": null,
+      "hits": 0,
+      "calls": 15,
+      "prompt": 5790,
+      "output": 450,
+      "requests": 0,
+      "backend": 15,
+      "alerts": 0
+    },
+    "agent": {
+      "completed": 10,
+      "per_sec": 0.692,
+      "wait_median": 8546.35,
+      "wait_p95": 10559.589,
+      "wait_max": 10559.589,
+      "total_median": 9631.26,
+      "total_p95": 11448.71,
+      "hit_p95": null,
+      "hits": 0,
+      "calls": 30,
+      "prompt": 238510,
+      "output": 3430,
+      "requests": 20,
+      "backend": 20,
+      "alerts": 0
+    }
+  }
+}

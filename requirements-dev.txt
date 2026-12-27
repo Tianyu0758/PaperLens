@@ -1,2 +1,4 @@
+# 测试依赖与运行时依赖分开安装。
 -r requirements.txt
-lxml>=5,<7
+pytest==9.2.0
+langgraph-checkpoint-sqlite==3.2.0

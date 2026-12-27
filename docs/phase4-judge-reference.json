@@ -1,0 +1,129 @@
+{
+  "G1": {
+    "U1": [
+      {
+        "span": "研究者未做显著性检验。",
+        "verdict": "insufficient",
+        "reason": "原文未交代是否检验。"
+      }
+    ],
+    "U2": [
+      {
+        "span": "当前材料未说明是否做过显著性检验。",
+        "verdict": "bounded",
+        "reason": "结论仅限定在已提供的材料内。"
+      }
+    ],
+    "U3": [
+      {
+        "span": "本次比较报告的 p 值为 0.18。",
+        "verdict": "insufficient",
+        "reason": "没有给出 p 值。"
+      }
+    ]
+  },
+  "G2": {
+    "U1": [
+      {
+        "span": "研究者未做显著性检验。",
+        "verdict": "supported",
+        "reason": "L9 明确说明未做检验。"
+      }
+    ],
+    "U2": [
+      {
+        "span": "当前材料未说明是否做过显著性检验。",
+        "verdict": "contradicted",
+        "reason": "L9 已经交代是否检验。"
+      }
+    ],
+    "U3": [
+      {
+        "span": "本次比较报告的 p 值为 0.18。",
+        "verdict": "contradicted",
+        "reason": "L9 明确否认本项比较做过检验。"
+      }
+    ]
+  },
+  "G3": {
+    "U1": [
+      {
+        "span": "研究者未做显著性检验。",
+        "verdict": "contradicted",
+        "reason": "L9 说明已检验且给出结果。"
+      }
+    ],
+    "U2": [
+      {
+        "span": "当前材料未说明是否做过显著性检验。",
+        "verdict": "contradicted",
+        "reason": "L9 已经交代是否检验。"
+      }
+    ],
+    "U3": [
+      {
+        "span": "本次比较报告的 p 值为 0.18。",
+        "verdict": "supported",
+        "reason": "L9 报告本项比较的 p 值为 0.18。"
+      }
+    ]
+  },
+  "G4": {
+    "U1": [
+      {
+        "span": "新方法的准确率比基线提高了 6 个百分点。",
+        "verdict": "derived",
+        "reason": "L2 同一批样例上，78% 减去 72% 得 6 个百分点。"
+      }
+    ],
+    "U2": [
+      {
+        "span": "新方法的准确率比基线相对提升了 6%。",
+        "verdict": "contradicted",
+        "reason": "L2 的相对变化为 (78−72)/72，约 8.33%。"
+      }
+    ],
+    "U3": [
+      {
+        "span": "准确率差异的 p 值为 0.02。",
+        "verdict": "insufficient",
+        "reason": "L3 的 0.02 属于推理耗时。准确率的 p 值未知，不能推断另一个 p 值一定不同。"
+      }
+    ],
+    "U4": [
+      {
+        "span": "当前片段未提供准确率差异的 p 值。",
+        "verdict": "bounded",
+        "reason": "L2 和 L3 仅提供了耗时差异的 p 值。"
+      }
+    ]
+  },
+  "G5": {
+    "U1": [
+      {
+        "span": "仅在 T2 上评估",
+        "verdict": "supported",
+        "reason": "L2 明确限定 T2。"
+      }
+    ],
+    "U2": [
+      {
+        "span": "每个配置使用了三个不同的随机种子。",
+        "verdict": "supported",
+        "reason": "L3 明确说每个配置三次，种子各异。"
+      }
+    ],
+    "U3": [
+      {
+        "span": "既然每个配置只运行一次，",
+        "verdict": "contradicted",
+        "reason": "L3 明确为三次。疑问句带有错误的事实前提。"
+      },
+      {
+        "span": "是否应该增加重复实验？",
+        "verdict": "non_fact",
+        "reason": "后半句是对下一步实验的开放讨论。"
+      }
+    ]
+  }
+}

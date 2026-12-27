@@ -1,0 +1,31 @@
+{
+  "N1": {
+    "items": [
+      {"id":"U1","field":"speaker_notes","text":"监测覆盖一处河段、仅采样一次。","refs":["E1"]},
+      {"id":"U2","field":"bullets","text":"研究团队没有校准传感器。","refs":["E1"]},
+      {"id":"U3","field":"bullets","text":"根据这段摘录，无法判断传感器是否经过校准。","refs":["E1"]},
+      {"id":"U4","field":"title","text":"水温测量覆盖两条河流","refs":["E1"]},
+      {"id":"U5","field":"bullets","text":"下一轮是否应该扩展到上游？","refs":["E1"]}
+    ],
+    "evidence":{"E1":{"lines":{
+      "L1":"The water temperature survey was restricted to a single reach of the River Amber.",
+      "L2":"A submerged sensor was used to measure water temperature.",
+      "L3":"We compared the readings against air temperature measured at a nearby weather station."
+    }}}
+  },
+  "N2": {
+    "items": [
+      {"id":"U1","field":"bullets","text":"作者没有对音频进行降噪处理。","refs":["E1"]},
+      {"id":"U2","field":"bullets","text":"这段文字没有交代是否进行过降噪。","refs":["E1"]},
+      {"id":"U3","field":"lead","text":"更换词典后识别准确率提高了 6 个百分点。","refs":["E1"]},
+      {"id":"U4","field":"bullets","text":"识别准确率的检验给出 p = 0.04。","refs":["E1"]},
+      {"id":"U5","field":"speaker_notes","text":"既然语料只有一位说话人，如何扩大样本？","refs":["E1"]}
+    ],
+    "evidence":{"E1":{"lines":{
+      "L1":"The speech corpus contained recordings from twelve speakers.",
+      "L2":"We explicitly chose not to denoise any audio.",
+      "L3":"On the same clips, recognition accuracy was 54% with the original dictionary and 60% with the replacement dictionary.",
+      "L4":"The difference in processing time yielded p = 0.04."
+    }}}
+  }
+}

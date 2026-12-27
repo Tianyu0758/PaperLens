@@ -1,0 +1,27 @@
+# 问答、研究助手、切换摘要和论文处理共用本机 Redis Streams，与检索库分开启动。
+name: paperlens-qa
+services:
+  queue:
+    image: redis:8.2-alpine
+    ports:
+      - "127.0.0.1:${PAPERLENS_REDIS_PORT:-26379}:6379"
+    environment:
+      REDIS_PASSWORD: ${PAPERLENS_REDIS_PASSWORD:?请设置本机队列密码}
+    command:
+      - sh
+      - -ec
+      - |
+        case "$$REDIS_PASSWORD" in *[!A-Za-z0-9_-]*) exit 1 ;; esac
+        umask 077
+        printf 'requirepass %s\n' "$$REDIS_PASSWORD" > /tmp/queue.conf
+        chown redis:redis /tmp/queue.conf
+        exec docker-entrypoint.sh redis-server /tmp/queue.conf --appendonly yes --appendfsync everysec --maxmemory 256mb --maxmemory-policy noeviction
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep -q PONG"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - queue-data:/data
+volumes:
+  queue-data:
